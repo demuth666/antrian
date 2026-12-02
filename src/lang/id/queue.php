@@ -24,7 +24,7 @@ return [
         'description' => 'Nomor antrian dan QR code layanan prioritas Anda.',
         'kicker' => 'Layanan prioritas',
         'heading' => 'Tiket antrian',
-        'lead' => 'Simpan halaman ini atau unduh tiketnya. Tunjukkan nomor atau QR code saat giliran Anda tiba.',
+        'lead' => 'Simpan halaman ini atau unduh tiketnya. Datang sesuai waktu layanan pada tiket, lalu tunjukkan nomor atau QR code saat giliran Anda tiba.',
         'download' => 'Unduh tiket',
         'new_registration' => 'Pendaftaran baru',
     ],
@@ -38,6 +38,7 @@ return [
         'name' => 'Nama',
         'service' => 'Layanan',
         'date' => 'Tanggal',
+        'time' => 'Waktu layanan',
     ],
 
     'now_serving' => [
@@ -88,6 +89,7 @@ return [
         'name' => 'Nama',
         'service' => 'Layanan',
         'date' => 'Tanggal',
+        'time' => 'Waktu layanan',
         'show' => 'Tunjukkan tiket ini kepada petugas saat nomor Anda dipanggil',
         'save' => 'Simpan gambar ini sebagai bukti antrian Anda',
         'preparing' => 'Menyiapkan tiket',

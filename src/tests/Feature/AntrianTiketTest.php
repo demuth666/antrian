@@ -47,6 +47,8 @@ class AntrianTiketTest extends TestCase
             ->assertDontSee('Budi Santoso')
             ->assertSee('<meta name="robots" content="noindex">', false)
             ->assertSee('<svg', false)
+            ->assertSee('08.00-08.30')
+            ->assertSee('Waktu layanan')
             ->assertSee('Menunggu giliran')
             ->assertSee('data-terminal="0"', false)
             ->assertSee('data-unduh-tiket', false)

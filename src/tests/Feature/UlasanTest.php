@@ -10,6 +10,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use ZipArchive;
 
 class UlasanTest extends TestCase
 {
@@ -130,7 +131,73 @@ class UlasanTest extends TestCase
             ->assertSee('4.0')
             ->assertSeeText('Pelayanan ramah.')
             ->assertSeeText('Tanpa catatan tambahan.')
-            ->assertSeeText('Siti A.');
+            ->assertSeeText('Siti A.')
+            ->assertSee('Ekspor Excel')
+            ->assertSee(route('admin.reviews.export'), false);
+    }
+
+    public function test_admin_dapat_mengekspor_hasil_survei_ke_excel(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $antrian = $this->antrian('Siti Aminah');
+
+        Ulasan::factory()->for($antrian)->create([
+            'rating' => 5,
+            'komentar' => 'Pelayanan ramah & cepat.',
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('admin.reviews.export'));
+
+        $response
+            ->assertOk()
+            ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->assertDownload();
+
+        $this->assertStringContainsString('.xlsx', (string) $response->headers->get('content-disposition'));
+
+        $sheet = $this->isiSheetExcel($response->streamedContent());
+
+        $this->assertStringContainsString('Nomor antrian', $sheet);
+        $this->assertStringContainsString($antrian->nomor_tampil, $sheet);
+        $this->assertStringContainsString('Pembuatan KTP-el', $sheet);
+        $this->assertStringContainsString('Siti A.', $sheet);
+        $this->assertStringContainsString('Pelayanan ramah &amp; cepat.', $sheet);
+    }
+
+    public function test_petugas_tidak_dapat_mengekspor_hasil_survei(): void
+    {
+        $petugas = User::factory()->create();
+
+        $this->actingAs($petugas)
+            ->get(route('admin.reviews.export'))
+            ->assertForbidden();
+    }
+
+    public function test_tamu_diarahkan_ke_halaman_masuk_saat_mengekspor_hasil_survei(): void
+    {
+        $this->get(route('admin.reviews.export'))
+            ->assertRedirect(route('login'));
+    }
+
+    private function isiSheetExcel(string $konten): string
+    {
+        $path = tempnam(sys_get_temp_dir(), 'tes-ulasan-xlsx-');
+
+        $this->assertNotFalse($path);
+        file_put_contents($path, $konten);
+
+        $zip = new ZipArchive;
+
+        $this->assertTrue($zip->open($path) === true);
+
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+
+        $zip->close();
+        unlink($path);
+
+        $this->assertIsString($sheet);
+
+        return $sheet;
     }
 
     private function antrian(string $nama = 'Siti Aminah'): Antrian

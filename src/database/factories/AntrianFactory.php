@@ -26,6 +26,8 @@ class AntrianFactory extends Factory
             'loket_id' => null,
             'petugas_id' => null,
             'tanggal' => now()->toDateString(),
+            'waktu_mulai' => now()->setTime(8, 0),
+            'waktu_selesai' => now()->setTime(8, 30),
             'nomor' => fake()->unique()->numberBetween(1, 9999),
             'kode' => (string) Str::ulid(),
             'kategori' => fake()->randomElement(KategoriAntrian::cases()),

@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Support\Identitas;
 use DomainException;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -69,6 +70,8 @@ class AntrianService
                     ->first();
 
                 if ($antrianAktif) {
+                    $antrianAktif = $this->lengkapiJadwalLayanan($antrianAktif);
+
                     return [
                         'antrian' => $antrianAktif->load('layanan'),
                         'dibuat' => false,
@@ -94,11 +97,16 @@ class AntrianService
                 ->lockForUpdate()
                 ->first();
 
+            $nomor = ($antrianTerakhir?->nomor ?? 0) + 1;
+            $jadwal = $this->jadwalLayanan($layanan, $tanggal, $nomor);
+
             $antrian = Antrian::query()->create([
                 'pendaftar_id' => $pendaftar->id,
                 'layanan_id' => $layanan->id,
                 'tanggal' => $tanggal,
-                'nomor' => ($antrianTerakhir?->nomor ?? 0) + 1,
+                'waktu_mulai' => $jadwal['waktu_mulai'],
+                'waktu_selesai' => $jadwal['waktu_selesai'],
+                'nomor' => $nomor,
                 'kode' => (string) Str::ulid(),
                 'kategori' => $data['kategori'],
                 'status' => StatusAntrian::Menunggu,
@@ -271,6 +279,25 @@ class AntrianService
             : __('queue.next_in_line');
     }
 
+    public function lengkapiJadwalLayanan(Antrian $antrian): Antrian
+    {
+        if ($antrian->waktu_mulai !== null && $antrian->waktu_selesai !== null) {
+            return $antrian;
+        }
+
+        $antrian->loadMissing('layanan');
+
+        $jadwal = $this->jadwalLayanan(
+            $antrian->layanan ?? Layanan::query()->findOrFail($antrian->layanan_id),
+            $antrian->tanggal->toDateString(),
+            $antrian->nomor,
+        );
+
+        $antrian->update($jadwal);
+
+        return $antrian->fresh(['layanan']);
+    }
+
     /**
      * @return array<int, array{id: int, nama: string, nomor: int|null, nomor_tampil: string}>
      */
@@ -301,6 +328,34 @@ class AntrianService
                 ];
             })
             ->all();
+    }
+
+    /**
+     * Satu slot menampung satu antrian untuk setiap loket aktif yang
+     * melayani layanan tersebut.
+     *
+     * @return array{waktu_mulai: Carbon, waktu_selesai: Carbon}
+     */
+    private function jadwalLayanan(Layanan $layanan, string $tanggal, int $nomor): array
+    {
+        $jumlahLoket = $layanan->lokets()
+            ->where('lokets.aktif', true)
+            ->count();
+
+        $kapasitasSlot = max(1, $jumlahLoket);
+        $durasiSlot = max(1, (int) config('layanan.antrian.durasi_slot_menit', 30));
+        $jamMulai = (string) (config('layanan.antrian.jam_mulai') ?: '08:00');
+        $indeksSlot = intdiv(max(1, $nomor) - 1, $kapasitasSlot);
+
+        $mulai = Carbon::parse(
+            $tanggal.' '.$jamMulai,
+            config('app.timezone'),
+        )->addMinutes($indeksSlot * $durasiSlot);
+
+        return [
+            'waktu_mulai' => $mulai,
+            'waktu_selesai' => $mulai->copy()->addMinutes($durasiSlot),
+        ];
     }
 
     /**

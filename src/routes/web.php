@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\LayananController;
 use App\Http\Controllers\Admin\LoketController;
 use App\Http\Controllers\Admin\PetugasController;
+use App\Http\Controllers\Admin\UlasanExportController;
 use App\Http\Controllers\AntrianController;
 use App\Http\Controllers\AntrianPollController;
 use App\Http\Controllers\CekAntrianController;
@@ -74,6 +75,7 @@ Route::prefix('admin')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
+        Route::get('/reviews/export', UlasanExportController::class)->name('reviews.export');
 
         Route::resource('services', LayananController::class)
             ->parameters(['services' => 'layanan'])

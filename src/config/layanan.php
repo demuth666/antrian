@@ -41,6 +41,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Jadwal slot antrian
+    |--------------------------------------------------------------------------
+    |
+    | Setiap nomor antrian mendapat slot layanan 30 menit. Satu slot dapat
+    | menampung satu antrian untuk setiap loket aktif yang melayani layanan
+    | tersebut.
+    |
+    */
+
+    'antrian' => [
+        'jam_mulai' => env('LAYANAN_ANTRIAN_JAM_MULAI', '08:00'),
+        'durasi_slot_menit' => (int) env('LAYANAN_ANTRIAN_DURASI_SLOT_MENIT', 30),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Akun admin awal
     |--------------------------------------------------------------------------
     |

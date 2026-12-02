@@ -33,6 +33,17 @@ return [
         'review_latest' => 'Latest reviews',
         'review_no_comment' => 'No additional note.',
         'review_stars_aria' => ':rating out of 5 stars',
+        'review_export' => 'Export Excel',
+        'review_export_sheet' => 'Survey Results',
+        'review_export_headers' => [
+            'number' => 'No',
+            'date' => 'Date',
+            'queue' => 'Queue number',
+            'service' => 'Service',
+            'name' => 'Registrant',
+            'rating' => 'Rating',
+            'comment' => 'Comment',
+        ],
     ],
 
     'services' => [

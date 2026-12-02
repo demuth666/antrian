@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Antrian;
 use App\Models\Bantuan;
 use App\Models\Layanan;
+use App\Models\Loket;
 use App\Models\Pendaftar;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -52,6 +53,39 @@ class PendaftaranTest extends TestCase
 
         $this->assertSame([1], $this->nomorHariIni($this->layanan->id));
         $this->assertSame(4, Antrian::query()->count());
+    }
+
+    public function test_setiap_nomor_antrian_mendapat_slot_30_menit_mulai_jam_08(): void
+    {
+        $this->post(route('register.store'), $this->data(['nik' => $this->nikKe(1)]))->assertRedirect();
+        $this->post(route('register.store'), $this->data(['nik' => $this->nikKe(2)]))->assertRedirect();
+
+        $antrians = Antrian::query()->orderBy('nomor')->get();
+
+        $this->assertSame('08.00-08.30', $antrians[0]->waktu_layanan);
+        $this->assertSame('08.30-09.00', $antrians[1]->waktu_layanan);
+    }
+
+    public function test_slot_antrian_dibagi_ke_jumlah_loket_aktif_yang_melayani(): void
+    {
+        foreach (['Loket 1', 'Loket 2'] as $nama) {
+            $loket = Loket::factory()->create(['nama' => $nama]);
+            $loket->layanans()->attach($this->layanan);
+        }
+
+        $loketNonaktif = Loket::factory()->nonaktif()->create(['nama' => 'Loket 3']);
+        $loketNonaktif->layanans()->attach($this->layanan);
+
+        foreach ([1, 2, 3] as $nomor) {
+            $this->post(route('register.store'), $this->data(['nik' => $this->nikKe($nomor)]))
+                ->assertRedirect();
+        }
+
+        $antrians = Antrian::query()->orderBy('nomor')->get();
+
+        $this->assertSame('08.00-08.30', $antrians[0]->waktu_layanan);
+        $this->assertSame('08.00-08.30', $antrians[1]->waktu_layanan);
+        $this->assertSame('08.30-09.00', $antrians[2]->waktu_layanan);
     }
 
     public function test_pendaftaran_kedua_dengan_nik_sama_tidak_membuat_nomor_baru(): void

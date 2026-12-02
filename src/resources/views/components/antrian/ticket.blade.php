@@ -3,6 +3,7 @@
     'nama',
     'layanan',
     'tanggal',
+    'waktu',
     'status',
     'statusPesan',
     'sisaTeks' => '',
@@ -48,6 +49,10 @@
             <div class="ticket-meta-date">
                 <dt>{{ __('queue.ticket.date') }}</dt>
                 <dd id="q-tgl">{{ $tanggal }}</dd>
+            </div>
+            <div class="ticket-meta-waktu">
+                <dt>{{ __('queue.ticket.time') }}</dt>
+                <dd id="q-waktu">{{ $waktu }}</dd>
             </div>
         </dl>
     </div>

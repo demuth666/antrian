@@ -20,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'loket_id',
     'petugas_id',
     'tanggal',
+    'waktu_mulai',
+    'waktu_selesai',
     'nomor',
     'kode',
     'kategori',
@@ -41,6 +43,8 @@ class Antrian extends Model
     {
         return [
             'tanggal' => 'date',
+            'waktu_mulai' => 'datetime',
+            'waktu_selesai' => 'datetime',
             'nomor' => 'integer',
             'kategori' => KategoriAntrian::class,
             'status' => StatusAntrian::class,
@@ -121,6 +125,15 @@ class Antrian extends Model
     {
         return Attribute::make(
             get: fn (): string => sprintf('%s-%03d', $this->layanan?->prefix ?? '-', $this->nomor),
+        );
+    }
+
+    protected function waktuLayanan(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->waktu_mulai && $this->waktu_selesai
+                ? $this->waktu_mulai->format('H.i').'-'.$this->waktu_selesai->format('H.i')
+                : null,
         );
     }
 

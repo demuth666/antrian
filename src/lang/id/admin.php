@@ -33,6 +33,17 @@ return [
         'review_latest' => 'Ulasan terbaru',
         'review_no_comment' => 'Tanpa catatan tambahan.',
         'review_stars_aria' => ':rating dari 5 bintang',
+        'review_export' => 'Ekspor Excel',
+        'review_export_sheet' => 'Hasil Survei',
+        'review_export_headers' => [
+            'number' => 'No',
+            'date' => 'Tanggal',
+            'queue' => 'Nomor antrian',
+            'service' => 'Layanan',
+            'name' => 'Nama pendaftar',
+            'rating' => 'Rating',
+            'comment' => 'Komentar',
+        ],
     ],
 
     'services' => [

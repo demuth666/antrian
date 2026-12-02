@@ -254,6 +254,7 @@ if (tombolUnduh && qrSvg) {
             [t('name', 'Nama'), teks('#q-nama')],
             [t('service', 'Layanan'), teks('#q-layanan')],
             [t('date', 'Tanggal'), teks('#q-tgl')],
+            [t('time', 'Waktu layanan'), teks('#q-waktu')],
         ];
 
         let yDetail = 900;
@@ -267,7 +268,7 @@ if (tombolUnduh && qrSvg) {
             konteks.font = '500 18px "Public Sans", system-ui, sans-serif';
             konteks.fillText(potongTeks(konteks, nilai || '-', 756), 72, yDetail + 26);
 
-            yDetail += 74;
+            yDetail += 58;
         }
 
         konteks.strokeStyle = warna.perf;

@@ -11,6 +11,7 @@ class AntrianController extends Controller
 {
     public function show(Antrian $antrian, AntrianService $service): View
     {
+        $antrian = $service->lengkapiJadwalLayanan($antrian);
         $antrian->load(['pendaftar', 'layanan', 'loket', 'ulasan']);
 
         $qrSvg = (string) QrCode::format('svg')

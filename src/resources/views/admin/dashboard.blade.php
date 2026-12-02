@@ -93,7 +93,16 @@
                 <h2 id="kepuasan">{{ __('admin.dashboard.review_title') }}</h2>
                 <p>{{ __('admin.dashboard.review_lead') }}</p>
             </div>
-            <span>{{ trans_choice('admin.dashboard.review_count', $jumlahUlasan, ['count' => $jumlahUlasan]) }}</span>
+            <div class="review-overview-tools">
+                <span>{{ trans_choice('admin.dashboard.review_count', $jumlahUlasan, ['count' => $jumlahUlasan]) }}</span>
+
+                @if ($jumlahUlasan > 0)
+                    <x-ui.button :href="route('admin.reviews.export')" variant="outline" size="sm">
+                        <x-icon name="download" />
+                        {{ __('admin.dashboard.review_export') }}
+                    </x-ui.button>
+                @endif
+            </div>
         </div>
 
         @if ($jumlahUlasan === 0)

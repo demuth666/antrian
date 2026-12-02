@@ -24,7 +24,7 @@ return [
         'description' => 'Your priority service queue number and QR code.',
         'kicker' => 'Priority service',
         'heading' => 'Queue ticket',
-        'lead' => 'Keep this page or download the ticket. Show your number or QR code when your turn arrives.',
+        'lead' => 'Keep this page or download the ticket. Arrive at the service time shown on the ticket, then show your number or QR code when your turn arrives.',
         'download' => 'Download ticket',
         'new_registration' => 'New registration',
     ],
@@ -38,6 +38,7 @@ return [
         'name' => 'Name',
         'service' => 'Service',
         'date' => 'Date',
+        'time' => 'Service time',
     ],
 
     'now_serving' => [
@@ -88,6 +89,7 @@ return [
         'name' => 'Name',
         'service' => 'Service',
         'date' => 'Date',
+        'time' => 'Service time',
         'show' => 'Show this ticket to an officer when your number is called',
         'save' => 'Save this image as proof of your queue',
         'preparing' => 'Preparing your ticket',

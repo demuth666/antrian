@@ -1,4 +1,15 @@
 <section class="hero">
+    <div class="hero-backdrop" aria-hidden="true">
+        <img
+            src="{{ asset('images/bg.jpg') }}"
+            alt=""
+            width="2728"
+            height="1536"
+            decoding="async"
+            fetchpriority="high"
+        >
+    </div>
+
     <div class="wrap">
         <div class="hero-copy">
             <x-ui.kicker>{{ __('landing.hero.kicker') }}</x-ui.kicker>

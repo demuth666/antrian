@@ -22,6 +22,7 @@
                     'name' => __('queue.js.name'),
                     'service' => __('queue.js.service'),
                     'date' => __('queue.js.date'),
+                    'time' => __('queue.js.time'),
                     'show' => __('queue.js.show'),
                     'save' => __('queue.js.save'),
                     'preparing' => __('queue.js.preparing'),
@@ -60,6 +61,7 @@
             :nama="$antrian->nama_samar"
             :layanan="$antrian->layanan->nama"
             :tanggal="$antrian->tanggal->locale(app()->getLocale())->translatedFormat('l, j F Y')"
+            :waktu="$antrian->waktu_layanan ?? '—'"
             :status="$antrian->status"
             :status-pesan="$statusPesan"
             :sisa-teks="$sisaTeks"

@@ -32,6 +32,7 @@ class AntrianPollController extends Controller
                     'terminal' => $antrian->status->terminal(),
                     'aktif' => $antrian->aktifHariIni(),
                     'nomor_tampil' => $antrian->nomor_tampil,
+                    'waktu_layanan' => $antrian->waktu_layanan,
                     'loket' => $antrian->loket?->nama,
                     'sisa' => $service->hitungSisa($antrian),
                     'sisa_teks' => $service->teksSisa($antrian),
