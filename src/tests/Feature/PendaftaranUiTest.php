@@ -16,7 +16,10 @@ class PendaftaranUiTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('class="landing landing-home"', false)
-            ->assertSee('class="landing-backdrop noprint"', false)
+            ->assertSee('class="hero-backdrop noprint"', false)
+            ->assertSee('images/bg.jpg', false)
+            ->assertSee('class="steps-backdrop noprint"', false)
+            ->assertSee('images/step.jpg', false)
             ->assertSeeText('SIAP RENTAN MPP SUMEDANG')
             ->assertSeeText('Prioritas Pelayanan, Kesetaraan untuk Semua');
     }
@@ -28,7 +31,8 @@ class PendaftaranUiTest extends TestCase
 
         $this->get(route('register'))
             ->assertOk()
-            ->assertDontSee('class="landing-backdrop', false)
+            ->assertDontSee('class="hero-backdrop', false)
+            ->assertDontSee('class="steps-backdrop', false)
             ->assertSeeText('Daftar layanan prioritas')
             ->assertSeeText('Formulir pendaftaran')
             ->assertSeeText('Penyandang disabilitas')

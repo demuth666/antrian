@@ -1,4 +1,15 @@
 <section class="hero">
+    <div class="hero-backdrop noprint" aria-hidden="true">
+        <img
+            src="{{ asset('images/bg.jpg') }}"
+            alt=""
+            width="2728"
+            height="1536"
+            decoding="async"
+            fetchpriority="high"
+        >
+    </div>
+
     <div class="wrap">
         <div
             class="hero-copy"
@@ -14,8 +25,13 @@
             <div class="cta">
                 <x-ui.button :href="route('register')" variant="accent">{{ __('landing.cta.register') }}</x-ui.button>
                 <x-ui.button :href="route('check-queue')" variant="outline">{{ __('landing.cta.check') }}</x-ui.button>
-                <x-voice-button trigger="all" :label="__('voice.home.listen_page')" />
             </div>
+            <x-voice-button
+                trigger="all"
+                :label="__('voice.home.listen_page')"
+                size="sm"
+                class="hero-voice-btn"
+            />
             <p class="hero-help">
                 <x-icon name="info" />
                 <span>{{ __('landing.hero.help') }}</span>

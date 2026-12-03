@@ -1,10 +1,30 @@
-@props(['icon', 'title'])
+@props([
+    'icon',
+    'title',
+    'code' => null,
+    'lead' => false,
+    'wide' => false,
+])
 
-<div {{ $attributes->class('audience-row') }}>
-    <x-icon :name="$icon" />
+<article {{ $attributes->class(['audience-card', 'is-lead' => $lead, 'is-wide' => $wide]) }}>
+    <div class="audience-card-top">
+        @if ($code)
+            <span class="audience-code">{{ $code }}</span>
+        @endif
 
-    <div>
+        <span class="audience-icon" aria-hidden="true">
+            <x-icon :name="$icon" />
+        </span>
+    </div>
+
+    <div class="audience-card-body">
         <h3>{{ $title }}</h3>
         <p>{{ $slot }}</p>
     </div>
-</div>
+
+    @isset($footer)
+        <div class="audience-card-foot">
+            {{ $footer }}
+        </div>
+    @endisset
+</article>

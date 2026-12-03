@@ -1,4 +1,15 @@
 <section id="cara" class="steps">
+    <div class="steps-backdrop noprint" aria-hidden="true">
+        <img
+            src="{{ asset('images/step.jpg') }}"
+            alt=""
+            width="2386"
+            height="1792"
+            loading="lazy"
+            decoding="async"
+        >
+    </div>
+
     <div class="wrap">
         <div class="steps-head">
             <x-ui.kicker>{{ __('landing.steps.kicker') }}</x-ui.kicker>

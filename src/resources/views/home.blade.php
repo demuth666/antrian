@@ -5,17 +5,6 @@
     font-set="public"
     body-class="landing landing-home"
 >
-    <div class="landing-backdrop noprint" aria-hidden="true">
-        <img
-            src="{{ asset('images/bg.jpg') }}"
-            alt=""
-            width="2728"
-            height="1536"
-            decoding="async"
-            fetchpriority="high"
-        >
-    </div>
-
     <x-site-header
         :links="[
             ['label' => __('landing.nav.services'), 'href' => '#layanan'],
