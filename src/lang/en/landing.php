@@ -59,18 +59,6 @@ return [
         'kicker' => 'Our service',
         'heading' => 'Counters, waiting areas, and companion officers',
         'lead' => 'We prepare dedicated counters, waiting areas, and companion officers so every resident feels comfortable. Just come in, and we will help with the rest.',
-        'board' => [
-            'aria' => 'Example counter screen now serving A-013 at the priority counter.',
-            'label' => 'Counter screen',
-            'now' => 'Now serving',
-            'counter' => 'Counter 02 · Priority',
-            'sample' => 'Sample counter screen',
-            'rows' => [
-                ['counter' => 'Counter 01', 'name' => 'Registration', 'number' => 'A-011', 'now' => false],
-                ['counter' => 'Counter 02', 'name' => 'Priority', 'number' => 'A-013', 'now' => true],
-                ['counter' => 'Counter 03', 'name' => 'Information', 'number' => 'B-004', 'now' => false],
-            ],
-        ],
     ],
 
     'audience' => [

@@ -59,18 +59,6 @@ return [
         'kicker' => 'Layanan kami',
         'heading' => 'Loket, ruang tunggu, dan petugas pendamping',
         'lead' => 'Kami menyiapkan loket khusus, ruang tunggu, dan petugas pendamping agar setiap warga merasa nyaman. Datang saja, sisanya kami bantu.',
-        'board' => [
-            'aria' => 'Contoh layar loket yang sedang melayani A-013 di loket prioritas.',
-            'label' => 'Layar loket',
-            'now' => 'Sedang dilayani',
-            'counter' => 'Loket 02 · Prioritas',
-            'sample' => 'Contoh tampilan layar loket',
-            'rows' => [
-                ['counter' => 'Loket 01', 'name' => 'Pendaftaran', 'number' => 'A-011', 'now' => false],
-                ['counter' => 'Loket 02', 'name' => 'Prioritas', 'number' => 'A-013', 'now' => true],
-                ['counter' => 'Loket 03', 'name' => 'Informasi', 'number' => 'B-004', 'now' => false],
-            ],
-        ],
     ],
 
     'audience' => [
