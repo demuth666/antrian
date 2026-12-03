@@ -52,6 +52,13 @@ return [
         'terms' => 'Terms of use',
     ],
 
+    'whatsapp' => [
+        'label' => 'WhatsApp Chat',
+        'aria' => 'Chat directly via WhatsApp with an officer (opens in a new tab)',
+        'default_message' => 'Hello SIAP RENTAN MPP Sumedang officer, I need assistance regarding the priority queue.',
+        'ticket_message' => 'Hello SIAP RENTAN MPP Sumedang officer, I need assistance regarding queue ticket :number (:service).',
+    ],
+
     'flash' => [
         'success' => 'Success',
         'error' => 'Could not be processed',

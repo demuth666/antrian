@@ -5,6 +5,7 @@
     font-set="public"
     body-class="landing"
     robots="noindex"
+    :whatsapp-message="__('common.whatsapp.ticket_message', ['number' => $antrian->nomor_tampil, 'service' => $antrian->layanan->nama])"
 >
     <x-site-header>
         <div class="ticket-header-actions">
@@ -44,16 +45,26 @@
         class="wrap ticket-page"
         data-antrian
         data-kode="{{ $antrian->kode }}"
+        data-status="{{ $antrian->status->value }}"
         data-poll-url="{{ route('api.queue.now-serving', ['kode' => $antrian->kode]) }}"
         data-terminal="{{ $antrian->status->terminal() ? '1' : '0' }}"
     >
-        <header class="ticket-intro">
+        <header
+            class="ticket-intro"
+            data-voice-step="ticket-next"
+            data-voice-order="2"
+            data-voice-title="{{ __('voice.ticket.steps.save.title') }}"
+            data-voice-text="{{ __('voice.ticket.steps.save.text') }}"
+        >
             <div class="ticket-intro-head">
                 <x-ui.kicker>{{ __('queue.show.kicker') }}</x-ui.kicker>
                 <h1>{{ __('queue.show.heading') }}</h1>
             </div>
 
-            <p class="lead">{{ __('queue.show.lead') }}</p>
+            <div class="ticket-intro-aside">
+                <p class="lead">{{ __('queue.show.lead') }}</p>
+                <x-voice-button trigger="all" :label="__('voice.ticket.listen_ticket')" size="sm" class="intro-voice-btn" />
+            </div>
         </header>
 
         <x-antrian.ticket
@@ -66,6 +77,11 @@
             :status-pesan="$statusPesan"
             :sisa-teks="$sisaTeks"
             :qr-svg="$qrSvg"
+            data-voice-step="ticket-summary"
+            data-voice-order="1"
+            data-voice-dynamic="ticket"
+            :data-voice-title="__('voice.ticket.steps.summary.title')"
+            :data-voice-template="__('voice.ticket.summary_template')"
         />
 
         <x-antrian.review :antrian="$antrian" :open="session('buka_ulasan', false)" />

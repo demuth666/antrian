@@ -24,6 +24,7 @@
             <div class="register-intro-aside">
                 <p class="lead">{{ __('registration.lead') }}</p>
                 <p class="register-meta">{{ __('registration.meta') }}</p>
+                <x-voice-button trigger="all" :label="__('voice.register.listen_all')" size="sm" class="intro-voice-btn" />
             </div>
         </header>
 
@@ -45,7 +46,15 @@
                     <span class="register-stamp" aria-hidden="true">{{ __('registration.stamp') }}</span>
                 </div>
 
-                <x-form.step number="01" :title="__('registration.category.title')" :description="__('registration.category.description')" heading-id="l-kat">
+                <x-form.step
+                    number="01"
+                    :title="__('registration.category.title')"
+                    :description="__('registration.category.description')"
+                    heading-id="l-kat"
+                    voice-step="reg-category"
+                    :voice-title="__('voice.register.steps.category.title')"
+                    :voice-text="__('voice.register.steps.category.text')"
+                >
                     <div class="opts opts--two" role="radiogroup" aria-labelledby="l-kat">
                         @foreach ($kategoriOptions as $value => $label)
                             <x-form.option
@@ -73,7 +82,15 @@
                     </x-form.field>
                 </x-form.step>
 
-                <x-form.step number="02" :title="__('registration.identity.title')" :description="__('registration.identity.description')" heading-id="l-diri">
+                <x-form.step
+                    number="02"
+                    :title="__('registration.identity.title')"
+                    :description="__('registration.identity.description')"
+                    heading-id="l-diri"
+                    voice-step="reg-identity"
+                    :voice-title="__('voice.register.steps.identity.title')"
+                    :voice-text="__('voice.register.steps.identity.text')"
+                >
                     <div class="grid2">
                         <x-form.field :label="__('registration.identity.name')" for="nama" :full="true">
                             <input class="in" id="nama" type="text" name="nama" autocomplete="name" value="{{ old('nama') }}" required>
@@ -106,7 +123,15 @@
                     </div>
                 </x-form.step>
 
-                <x-form.step number="03" :title="__('registration.service.title')" :description="__('registration.service.description')" heading-id="l-layanan">
+                <x-form.step
+                    number="03"
+                    :title="__('registration.service.title')"
+                    :description="__('registration.service.description')"
+                    heading-id="l-layanan"
+                    voice-step="reg-service"
+                    :voice-title="__('voice.register.steps.service.title')"
+                    :voice-text="__('voice.register.steps.service.text')"
+                >
                     <x-form.field :label="__('registration.service.label')" for="layanan" error-key="layanan_id">
                         <select class="in" id="layanan" name="layanan_id" required>
                             <option value="">{{ __('registration.service.placeholder') }}</option>
@@ -117,7 +142,15 @@
                     </x-form.field>
                 </x-form.step>
 
-                <x-form.step number="04" :title="__('registration.assistance.title')" :description="__('registration.assistance.description')" heading-id="l-bantuan">
+                <x-form.step
+                    number="04"
+                    :title="__('registration.assistance.title')"
+                    :description="__('registration.assistance.description')"
+                    heading-id="l-bantuan"
+                    voice-step="reg-assistance"
+                    :voice-title="__('voice.register.steps.assistance.title')"
+                    :voice-text="__('voice.register.steps.assistance.text')"
+                >
                     <div class="opts opts--three" role="group" aria-labelledby="l-bantuan">
                         @foreach ($bantuanOptions as $value => $label)
                             <x-form.option

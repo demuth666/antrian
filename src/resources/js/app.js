@@ -7,3 +7,4 @@ import './antrian';
 import './tiket';
 import './review';
 import './banner-antrian';
+import './panduan-suara';

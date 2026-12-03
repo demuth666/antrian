@@ -44,6 +44,8 @@
     font-set="public"
     body-class="panel"
     robots="noindex"
+    :whatsapp="false"
+    :voice-guide="false"
 >
     <div class="panel-shell">
         <aside class="panel-sidebar">

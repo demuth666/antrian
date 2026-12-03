@@ -13,10 +13,16 @@
     />
 
     <main id="isi" class="wrap auth-page">
-        <div class="auth-intro">
+        <div
+            class="auth-intro"
+            data-voice-step="login-intro"
+            data-voice-title="{{ __('voice.login.steps.intro.title') }}"
+            data-voice-text="{{ __('voice.login.steps.intro.text') }}"
+        >
             <x-ui.kicker>{{ __('auth.kicker') }}</x-ui.kicker>
             <h1>{{ __('auth.heading_before') }}<span class="hl">{{ __('auth.heading_highlight') }}</span>{{ __('auth.heading_after') }}</h1>
             <p class="lead">{{ __('auth.lead') }}</p>
+            <x-voice-button trigger="all" :label="__('voice.login.listen_guide')" size="sm" class="intro-voice-btn" />
 
             <div class="auth-note">
                 <x-icon name="info" />

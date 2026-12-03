@@ -16,6 +16,8 @@ return [
         'nama' => env('LAYANAN_NAMA_INSTANSI', '[nama instansi]'),
         'alamat' => env('LAYANAN_ALAMAT', '[alamat instansi]'),
         'telepon' => env('LAYANAN_TELEPON', '[nomor telepon]'),
+        'whatsapp' => env('LAYANAN_WHATSAPP', '[nomor whatsapp]'),
+        'whatsapp_pesan' => env('LAYANAN_WHATSAPP_PESAN'),
         'email' => env('LAYANAN_EMAIL', '[email instansi]'),
         'jam' => env('LAYANAN_JAM', '[jam layanan]'),
     ],

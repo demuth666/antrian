@@ -5,6 +5,9 @@
     'robots' => null,
     'fontSet' => 'nunito',
     'bodyClass' => null,
+    'whatsapp' => true,
+    'whatsappMessage' => null,
+    'voiceGuide' => true,
 ])
 
 <!DOCTYPE html>
@@ -52,6 +55,14 @@
     <x-icon-sprite />
 
     {{ $slot }}
+
+    @if ($voiceGuide)
+        <x-voice-guide />
+    @endif
+
+    @if ($whatsapp)
+        <x-whatsapp-float :message="$whatsappMessage" />
+    @endif
 
     @stack('scripts')
 </body>

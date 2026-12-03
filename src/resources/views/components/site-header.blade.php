@@ -41,6 +41,7 @@
         </nav>
 
         <div class="nav-actions">
+            <x-voice-toggle />
             <x-theme-toggle />
 
             <button

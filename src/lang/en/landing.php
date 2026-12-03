@@ -25,8 +25,8 @@ return [
         'title_before' => 'SIAP RENTAN',
         'title_highlight' => 'MPP SUMEDANG',
         'title_after' => '',
-        'long_name' => 'Priority Queue Information System for Vulnerable Groups at the Sumedang Regency Public Service Mall.',
-        'tagline' => 'Priority Service, Equality for All.',
+        'long_name' => 'Priority Queue Information System for Vulnerable Groups at the Sumedang Regency Public Service Mall',
+        'tagline' => 'Priority Service, Equality for All',
         'lead' => 'For people with disabilities, older adults, pregnant women, and vulnerable residents. Register from home, get a queue number, and come when your turn is close.',
         'help' => 'Need assistance from the entrance? Ask an officer, we are ready to help.',
         'ticket' => [

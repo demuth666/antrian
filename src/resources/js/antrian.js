@@ -22,6 +22,7 @@ if (root && root.dataset.pollUrl) {
     };
 
     let berhenti = root.dataset.terminal === '1';
+    let statusTerakhir = root.dataset.status || '';
     let sedangMemuat = false;
     let timer = null;
 
@@ -60,6 +61,13 @@ if (root && root.dataset.pollUrl) {
 
         if (statusMessage && statusMessage.textContent !== tiket.pesan) {
             statusMessage.textContent = tiket.pesan;
+        }
+
+        if (tiket.status && tiket.status !== statusTerakhir) {
+            statusTerakhir = tiket.status;
+            window.dispatchEvent(new CustomEvent('antrian:status-berubah', {
+                detail: tiket,
+            }));
         }
 
         const sisaBaru = tiket.sisa_teks ?? '';

@@ -52,6 +52,13 @@ return [
         'terms' => 'Syarat penggunaan',
     ],
 
+    'whatsapp' => [
+        'label' => 'Chat WhatsApp',
+        'aria' => 'Chat langsung melalui WhatsApp dengan petugas (buka di tab baru)',
+        'default_message' => 'Halo petugas SIAP RENTAN MPP Sumedang, saya membutuhkan bantuan terkait antrian prioritas.',
+        'ticket_message' => 'Halo petugas SIAP RENTAN MPP Sumedang, saya membutuhkan bantuan untuk tiket antrian :number (:service).',
+    ],
+
     'flash' => [
         'success' => 'Berhasil',
         'error' => 'Tidak dapat diproses',

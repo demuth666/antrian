@@ -15,8 +15,10 @@ class PendaftaranUiTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
+            ->assertSee('class="landing landing-home"', false)
+            ->assertSee('class="landing-backdrop noprint"', false)
             ->assertSeeText('SIAP RENTAN MPP SUMEDANG')
-            ->assertSeeText('Prioritas Pelayanan, Kesetaraan untuk Semua.');
+            ->assertSeeText('Prioritas Pelayanan, Kesetaraan untuk Semua');
     }
 
     public function test_halaman_formulir_dapat_ditampilkan(): void
@@ -26,6 +28,7 @@ class PendaftaranUiTest extends TestCase
 
         $this->get(route('register'))
             ->assertOk()
+            ->assertDontSee('class="landing-backdrop', false)
             ->assertSeeText('Daftar layanan prioritas')
             ->assertSeeText('Formulir pendaftaran')
             ->assertSeeText('Penyandang disabilitas')

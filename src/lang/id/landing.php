@@ -25,8 +25,8 @@ return [
         'title_before' => 'SIAP RENTAN',
         'title_highlight' => 'MPP SUMEDANG',
         'title_after' => '',
-        'long_name' => 'Sistem Informasi Antrean Prioritas Kelompok Rentan pada Mal Pelayanan Publik Kabupaten Sumedang.',
-        'tagline' => 'Prioritas Pelayanan, Kesetaraan untuk Semua.',
+        'long_name' => 'Sistem Informasi Antrean Prioritas Kelompok Rentan pada Mal Pelayanan Publik Kabupaten Sumedang',
+        'tagline' => 'Prioritas Pelayanan, Kesetaraan untuk Semua',
         'lead' => 'Untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan. Daftar dari rumah, dapat nomor antrian, lalu datang saat giliran hampir tiba.',
         'help' => 'Perlu didampingi dari pintu masuk? Hubungi petugas, kami siap membantu.',
         'ticket' => [

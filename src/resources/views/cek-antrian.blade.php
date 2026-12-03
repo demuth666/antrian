@@ -22,7 +22,12 @@
     @endphp
 
     <main id="isi" class="wrap check-page">
-        <header class="check-intro">
+        <header
+            class="check-intro"
+            data-voice-step="check-intro"
+            data-voice-title="{{ __('voice.check_queue.steps.intro.title') }}"
+            data-voice-text="{{ __('voice.check_queue.steps.intro.text') }}"
+        >
             <div class="check-intro-head">
                 <x-ui.kicker>{{ __('queue.check.kicker') }}</x-ui.kicker>
                 <h1>{{ __('queue.check.heading_before') }}<span class="hl">{{ __('queue.check.heading_highlight') }}</span>{{ __('queue.check.heading_after') }}</h1>
@@ -31,6 +36,7 @@
             <div class="check-intro-aside">
                 <p class="lead">{{ __('queue.check.lead') }}</p>
                 <p class="check-meta">{{ __('queue.check.meta') }}</p>
+                <x-voice-button trigger="all" :label="__('voice.check_queue.listen_guide')" size="sm" class="intro-voice-btn" />
             </div>
         </header>
 
@@ -53,7 +59,14 @@
                     @endif
 
                     <div class="check-fields">
-                        <x-form.field :label="__('registration.identity.nik')" :hint="__('queue.check.nik_hint')" for="nik">
+                        <x-form.field
+                            :label="__('registration.identity.nik')"
+                            :hint="__('queue.check.nik_hint')"
+                            for="nik"
+                            data-voice-step="check-nik"
+                            :data-voice-title="__('voice.check_queue.steps.nik.title')"
+                            :data-voice-text="__('voice.check_queue.steps.nik.text')"
+                        >
                             <input
                                 class="in"
                                 id="nik"
@@ -68,7 +81,14 @@
                             >
                         </x-form.field>
 
-                        <x-form.field :label="__('queue.check.phone')" :hint="__('queue.check.phone_hint')" for="hp">
+                        <x-form.field
+                            :label="__('queue.check.phone')"
+                            :hint="__('queue.check.phone_hint')"
+                            for="hp"
+                            data-voice-step="check-phone"
+                            :data-voice-title="__('voice.check_queue.steps.phone.title')"
+                            :data-voice-text="__('voice.check_queue.steps.phone.text')"
+                        >
                             <input
                                 class="in"
                                 id="hp"

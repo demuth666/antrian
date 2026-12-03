@@ -26,6 +26,10 @@ if (form) {
                 error.textContent = form.dataset.msgIncomplete || '';
             }
 
+            window.dispatchEvent(new CustomEvent('antrian:validasi-gagal', {
+                detail: { pesan: form.dataset.msgIncomplete || '' },
+            }));
+
             form.reportValidity();
 
             return;
