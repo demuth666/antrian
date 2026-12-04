@@ -98,4 +98,14 @@ return [
         'filename' => 'queue-ticket',
     ],
 
+    'ringtone' => [
+        'active' => 'Call chime on',
+        'muted' => 'Call chime off',
+        'test' => 'Test chime',
+        'enable_aria' => 'Enable ringtone when your queue number is called',
+        'disable_aria' => 'Mute ringtone when your queue number is called',
+        'test_aria' => 'Play sample queue call ringtone',
+        'blocked' => 'Your number is called — tap to play ringtone',
+    ],
+
 ];

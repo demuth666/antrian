@@ -46,6 +46,7 @@
         data-antrian
         data-kode="{{ $antrian->kode }}"
         data-status="{{ $antrian->status->value }}"
+        data-dipanggil-at="{{ $antrian->dipanggil_at?->toIso8601String() ?? '' }}"
         data-poll-url="{{ route('api.queue.now-serving', ['kode' => $antrian->kode]) }}"
         data-terminal="{{ $antrian->status->terminal() ? '1' : '0' }}"
     >
@@ -63,7 +64,50 @@
 
             <div class="ticket-intro-aside">
                 <p class="lead">{{ __('queue.show.lead') }}</p>
-                <x-voice-button trigger="all" :label="__('voice.ticket.listen_ticket')" size="sm" class="intro-voice-btn" />
+                <div class="ticket-intro-actions">
+                    <x-voice-button trigger="all" :label="__('voice.ticket.listen_ticket')" size="sm" class="intro-voice-btn" />
+
+                    @if (! $antrian->status->terminal())
+                        <button
+                            type="button"
+                            class="voice-btn voice-btn--sm nada-toggle is-active"
+                            data-nada-toggle
+                            aria-pressed="true"
+                            aria-label="{{ __('queue.ringtone.disable_aria') }}"
+                            title="{{ __('queue.ringtone.disable_aria') }}"
+                            data-label-on="{{ __('queue.ringtone.active') }}"
+                            data-label-off="{{ __('queue.ringtone.muted') }}"
+                            data-aria-on="{{ __('queue.ringtone.enable_aria') }}"
+                            data-aria-off="{{ __('queue.ringtone.disable_aria') }}"
+                        >
+                            <x-icon name="bell" />
+                            <span data-nada-label>{{ __('queue.ringtone.active') }}</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="voice-btn voice-btn--sm nada-test"
+                            data-nada-test
+                            aria-label="{{ __('queue.ringtone.test_aria') }}"
+                            title="{{ __('queue.ringtone.test_aria') }}"
+                        >
+                            <x-icon name="play" />
+                            <span>{{ __('queue.ringtone.test') }}</span>
+                        </button>
+                    @endif
+                </div>
+
+                @if (! $antrian->status->terminal())
+                    <button
+                        type="button"
+                        class="nada-blocked"
+                        data-nada-blocked
+                        hidden
+                    >
+                        <x-icon name="bell" />
+                        <span>{{ __('queue.ringtone.blocked') }}</span>
+                    </button>
+                @endif
             </div>
         </header>
 

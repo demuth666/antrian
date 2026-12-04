@@ -98,4 +98,14 @@ return [
         'filename' => 'tiket-antrian',
     ],
 
+    'ringtone' => [
+        'active' => 'Nada panggil aktif',
+        'muted' => 'Nada panggil mati',
+        'test' => 'Tes nada',
+        'enable_aria' => 'Aktifkan nada dering ketika nomor antrian dipanggil',
+        'disable_aria' => 'Matikan nada dering ketika nomor antrian dipanggil',
+        'test_aria' => 'Putar contoh nada dering panggilan antrian',
+        'blocked' => 'Nomor Anda dipanggil — ketuk untuk membunyikan nada dering',
+    ],
+
 ];

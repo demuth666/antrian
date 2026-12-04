@@ -20,7 +20,7 @@
     };
 @endphp
 
-<article {{ $attributes->class('ticket-paper') }} aria-label="{{ __('queue.ticket.aria') }}">
+<article {{ $attributes->class(['ticket-paper', 'is-called' => $status === \App\Enums\StatusAntrian::Dipanggil]) }} aria-label="{{ __('queue.ticket.aria') }}">
     <div class="ticket-main">
         <div class="ticket-head">
             <span class="ticket-brand">{{ __('common.brand') }}</span>

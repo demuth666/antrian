@@ -91,7 +91,8 @@ class AntrianController extends Controller
             ->with('status', __('officer.flash.called', [
                 'number' => $antrian->nomor_tampil,
                 'counter' => $petugas->loket->nama,
-            ]));
+            ]))
+            ->with('panggil_suara', true);
     }
 
     public function mulai(

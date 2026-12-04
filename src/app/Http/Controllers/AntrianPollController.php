@@ -33,6 +33,7 @@ class AntrianPollController extends Controller
                     'aktif' => $antrian->aktifHariIni(),
                     'nomor_tampil' => $antrian->nomor_tampil,
                     'waktu_layanan' => $antrian->waktu_layanan,
+                    'dipanggil_at' => $antrian->dipanggil_at?->toIso8601String(),
                     'loket' => $antrian->loket?->nama,
                     'sisa' => $service->hitungSisa($antrian),
                     'sisa_teks' => $service->teksSisa($antrian),

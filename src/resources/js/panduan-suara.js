@@ -1,3 +1,5 @@
+import { nadaPanggilAktif } from './nada-panggil';
+
 const KUNCI_AKTIF = 'panduan_suara_aktif';
 const KUNCI_KECEPATAN = 'panduan_suara_kecepatan';
 
@@ -169,6 +171,7 @@ if (!didukung) {
     let sesiId = 0;
     let elemenSorotan = null;
     let timerFokus = null;
+    let timerStatusSuara = null;
     let elemenFokusTerakhir = null;
 
     const bersihkanSorotan = () => {
@@ -304,6 +307,7 @@ if (!didukung) {
 
     const hentikanSuara = ({ tetapTampil = true, jeda = false } = {}) => {
         sesiId += 1;
+        clearTimeout(timerStatusSuara);
         synth.cancel();
         sedangBerbicara = false;
         sedangDijeda = jeda;
@@ -631,7 +635,18 @@ if (!didukung) {
 
         if (teks) {
             tampilkanKeterangan(detail.status_label || awalan, detail.pesan || teks, '');
-            ucapkanTeks(teks);
+            clearTimeout(timerStatusSuara);
+
+            if (detail.status === 'dipanggil' && nadaPanggilAktif()) {
+                const sesiSebelum = sesiId;
+                timerStatusSuara = setTimeout(() => {
+                    if (modeAktif && sesiId === sesiSebelum) {
+                        ucapkanTeks(teks);
+                    }
+                }, 1450);
+            } else {
+                ucapkanTeks(teks);
+            }
         }
     });
 

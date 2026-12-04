@@ -1,5 +1,5 @@
 <x-layout.panel :title="__('officer.dashboard.title')">
-    <div class="panel-head">
+    <div class="panel-head"@if (session('panggil_suara')) data-nada-panggil @endif>
         <div>
             <x-ui.kicker>{{ $petugas->loket?->nama ?? __('officer.dashboard.kicker') }}</x-ui.kicker>
             <h1>{{ __('officer.dashboard.title') }}</h1>
@@ -20,10 +20,38 @@
                         :disabled="$jumlahMenunggu === 0"
                     >{{ __('officer.dashboard.call_next') }}</x-ui.button>
                 </form>
+
+                <button
+                    type="button"
+                    class="btn out nada-toggle is-active"
+                    data-nada-toggle
+                    aria-pressed="true"
+                    aria-label="{{ __('officer.dashboard.ringtone_disable_aria') }}"
+                    title="{{ __('officer.dashboard.ringtone_disable_aria') }}"
+                    data-label-on="{{ __('officer.dashboard.ringtone_active') }}"
+                    data-label-off="{{ __('officer.dashboard.ringtone_muted') }}"
+                    data-aria-on="{{ __('officer.dashboard.ringtone_enable_aria') }}"
+                    data-aria-off="{{ __('officer.dashboard.ringtone_disable_aria') }}"
+                >
+                    <x-icon name="bell" />
+                    <span data-nada-label>{{ __('officer.dashboard.ringtone_active') }}</span>
+                </button>
             @endif
 
             <x-ui.button :href="route('officer.find-ticket')" variant="outline">{{ __('officer.dashboard.find_ticket') }}</x-ui.button>
         </div>
+
+        @if (session('panggil_suara'))
+            <button
+                type="button"
+                class="nada-blocked"
+                data-nada-blocked
+                hidden
+            >
+                <x-icon name="bell" />
+                <span>{{ __('officer.dashboard.ringtone_blocked') }}</span>
+            </button>
+        @endif
     </div>
 
     @if (! $petugas->loket)

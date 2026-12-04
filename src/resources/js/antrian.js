@@ -13,6 +13,7 @@ if (root && root.dataset.pollUrl) {
     const statusPill = document.querySelector('#status-pill');
     const statusMessage = document.querySelector('#status-pesan');
     const remaining = document.querySelector('#q-sisa');
+    const ticketPaper = document.querySelector('.ticket-paper');
     const kelasStatus = {
         dipanggil: 'warn',
         dilayani: 'ok',
@@ -23,6 +24,7 @@ if (root && root.dataset.pollUrl) {
 
     let berhenti = root.dataset.terminal === '1';
     let statusTerakhir = root.dataset.status || '';
+    let dipanggilTerakhir = root.dataset.dipanggilAt || '';
     let sedangMemuat = false;
     let timer = null;
 
@@ -63,11 +65,29 @@ if (root && root.dataset.pollUrl) {
             statusMessage.textContent = tiket.pesan;
         }
 
-        if (tiket.status && tiket.status !== statusTerakhir) {
+        if (ticketPaper) {
+            ticketPaper.classList.toggle('is-called', tiket.status === 'dipanggil');
+        }
+
+        const dipanggilSaatIni = tiket.dipanggil_at || '';
+        const panggilanBaru = tiket.status === 'dipanggil'
+            && dipanggilSaatIni !== ''
+            && dipanggilSaatIni !== dipanggilTerakhir;
+
+        if ((tiket.status && tiket.status !== statusTerakhir) || panggilanBaru) {
+            const statusSebelumnya = statusTerakhir;
             statusTerakhir = tiket.status;
+            dipanggilTerakhir = dipanggilSaatIni;
+
             window.dispatchEvent(new CustomEvent('antrian:status-berubah', {
-                detail: tiket,
+                detail: {
+                    ...tiket,
+                    status_sebelumnya: statusSebelumnya,
+                    panggilan_baru: panggilanBaru,
+                },
             }));
+        } else if (dipanggilSaatIni !== '') {
+            dipanggilTerakhir = dipanggilSaatIni;
         }
 
         const sisaBaru = tiket.sisa_teks ?? '';
@@ -79,6 +99,9 @@ if (root && root.dataset.pollUrl) {
         if (tiket.terminal) {
             berhenti = true;
             clearInterval(timer);
+            document.querySelectorAll('[data-nada-toggle], [data-nada-test], [data-nada-blocked]').forEach((el) => {
+                el.hidden = true;
+            });
         }
     };
 
