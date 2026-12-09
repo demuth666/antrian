@@ -1,22 +1,22 @@
 const form = document.querySelector('#form-pendaftaran');
 
 if (form) {
-    const jenisRow = document.querySelector('#jenis-row');
-    const jenisSelect = document.querySelector('#jenis');
+    const rentanRow = document.querySelector('#rentan-row');
+    const rentanInput = document.querySelector('#keterangan-rentan');
     const error = document.querySelector('#err');
 
-    const syncJenisDisabilitas = () => {
+    const syncKeteranganRentan = () => {
         const kategori = form.querySelector('input[name="kategori"]:checked')?.value;
-        const isDisabilitas = kategori === 'disabilitas';
+        const isRentanLain = kategori === 'rentan_lain';
 
-        jenisRow?.classList.toggle('hidden', !isDisabilitas);
+        rentanRow?.classList.toggle('hidden', !isRentanLain);
 
-        if (jenisSelect) {
-            jenisSelect.required = isDisabilitas;
+        if (rentanInput) {
+            rentanInput.required = isRentanLain;
         }
     };
 
-    form.addEventListener('change', syncJenisDisabilitas);
+    form.addEventListener('change', syncKeteranganRentan);
 
     form.addEventListener('submit', (event) => {
         if (!form.checkValidity()) {
@@ -43,5 +43,5 @@ if (form) {
         }
     });
 
-    syncJenisDisabilitas();
+    syncKeteranganRentan();
 }

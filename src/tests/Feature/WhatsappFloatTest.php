@@ -89,7 +89,7 @@ class WhatsappFloatTest extends TestCase
             ->get(route('home'))
             ->assertOk()
             ->assertSee('WhatsApp Chat')
-            ->assertSee(rawurlencode('Hello SIAP RENTAN MPP Sumedang officer'), false);
+            ->assertSee(rawurlencode('Hello SAPANTREN MPP Sumedang officer'), false);
     }
 
     public function test_tombol_whatsapp_tidak_tampil_di_panel_admin(): void

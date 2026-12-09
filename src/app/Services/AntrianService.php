@@ -54,9 +54,7 @@ class AntrianService
                 'no_hp' => $noHp,
                 'hp_hash' => $hpHash,
                 'alamat' => trim((string) $data['alamat']),
-                'jenis_disabilitas' => $data['kategori'] === KategoriAntrian::Disabilitas->value
-                    ? ($data['jenis_disabilitas'] ?? null)
-                    : null,
+                'jenis_disabilitas' => null,
             ];
 
             if ($pendaftar) {
@@ -109,6 +107,9 @@ class AntrianService
                 'nomor' => $nomor,
                 'kode' => (string) Str::ulid(),
                 'kategori' => $data['kategori'],
+                'keterangan_rentan' => $data['kategori'] === KategoriAntrian::RentanLain->value
+                    ? ($data['keterangan_rentan'] ?? null)
+                    : null,
                 'status' => StatusAntrian::Menunggu,
                 'nama_pendamping' => $data['nama_pendamping'] ?? null,
             ]);

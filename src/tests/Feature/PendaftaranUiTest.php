@@ -22,7 +22,7 @@ class PendaftaranUiTest extends TestCase
             ->assertSee('images/antri.jpg', false)
             ->assertSee('class="steps-backdrop noprint"', false)
             ->assertSee('images/step.jpg', false)
-            ->assertSeeText('SIAP RENTAN MPP SUMEDANG')
+            ->assertSeeText('SAPANTREN MPP SUMEDANG')
             ->assertSeeText('Prioritas Pelayanan, Kesetaraan untuk Semua');
     }
 
@@ -39,6 +39,10 @@ class PendaftaranUiTest extends TestCase
             ->assertSeeText('Daftar layanan prioritas')
             ->assertSeeText('Formulir pendaftaran')
             ->assertSeeText('Penyandang disabilitas')
+            ->assertSeeText('Ibu hamil')
+            ->assertDontSeeText('Ibu hamil atau balita')
+            ->assertDontSee('name="jenis_disabilitas"', false)
+            ->assertSee('name="keterangan_rentan"', false)
             ->assertSeeText($layanan->nama)
             ->assertSeeText($bantuan->nama);
     }
@@ -88,7 +92,6 @@ class PendaftaranUiTest extends TestCase
     {
         return array_merge([
             'kategori' => 'disabilitas',
-            'jenis_disabilitas' => 'fisik',
             'nama' => 'Siti Aminah',
             'nik' => '3273010101700001',
             'hp' => '081234567890',

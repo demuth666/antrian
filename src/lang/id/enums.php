@@ -5,7 +5,7 @@ return [
     'categories' => [
         'disabilitas' => 'Penyandang disabilitas',
         'lansia' => 'Lansia',
-        'ibu_hamil' => 'Ibu hamil atau balita',
+        'ibu_hamil' => 'Ibu hamil',
         'rentan_lain' => 'Rentan lainnya',
     ],
 

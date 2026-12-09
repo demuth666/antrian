@@ -5,7 +5,7 @@ return [
     'categories' => [
         'disabilitas' => 'Person with a disability',
         'lansia' => 'Older adult',
-        'ibu_hamil' => 'Pregnant woman or toddler',
+        'ibu_hamil' => 'Pregnant woman',
         'rentan_lain' => 'Other vulnerable resident',
     ],
 

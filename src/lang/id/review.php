@@ -20,6 +20,7 @@ return [
     'comment_placeholder' => 'Apa yang sudah baik atau perlu kami perbaiki?',
     'submit' => 'Kirim penilaian',
     'note' => 'Tiket dan nomor antrian Anda tidak terpengaruh oleh survei ini.',
+    'note_required' => 'Penilaian wajib diisi terlebih dahulu sebelum melanjutkan ke tiket antrian Anda.',
     'invite' => 'Beri penilaian',
     'view' => 'Lihat penilaian',
     'sent' => 'Penilaian Anda sudah terkirim',

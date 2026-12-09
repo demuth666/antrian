@@ -38,8 +38,8 @@ return [
         'listen_steps' => 'Listen to the 3 registration steps',
         'steps' => [
             'intro' => [
-                'title' => 'About SIAP RENTAN',
-                'text' => 'Welcome to SIAP RENTAN at Sumedang Public Service Mall. This service provides priority queues without needing an account, designed for persons with disabilities, older adults, pregnant women, and vulnerable citizens.',
+                'title' => 'About SAPANTREN',
+                'text' => 'Welcome to SAPANTREN, the Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall. This service provides priority queues without needing an account, designed for persons with disabilities, older adults, pregnant women, and vulnerable citizens.',
             ],
             'step_1' => [
                 'title' => 'Step 1: Register',
@@ -62,7 +62,7 @@ return [
         'steps' => [
             'category' => [
                 'title' => 'Part 1: Your category',
-                'text' => 'Part one, your category. Choose the category that best fits you, such as person with a disability or another vulnerable group. If you choose person with a disability, also select the type of disability from the list below.',
+                'text' => 'Part one, your category. Choose the category that best fits you, such as person with a disability, older adult, pregnant woman, or other vulnerable resident. If you choose other vulnerable resident, please describe your condition clearly in the field below.',
             ],
             'identity' => [
                 'title' => 'Part 2: Personal details',
@@ -118,7 +118,7 @@ return [
         'steps' => [
             'intro' => [
                 'title' => 'Officer sign-in page',
-                'text' => 'This page is for SIAP RENTAN officers and administrators only. If you are a citizen registering for a priority queue, you do not need to sign in or create an account. Return to Home and select Register online.',
+                'text' => 'This page is for SAPANTREN officers and administrators only. If you are a citizen registering for a priority queue, you do not need to sign in or create an account. Return to Home and select Register online.',
             ],
         ],
     ],

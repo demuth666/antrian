@@ -66,19 +66,23 @@
                     </div>
 
                     <x-form.field
-                        id="jenis-row"
+                        id="rentan-row"
                         class="field-gap"
-                        :label="__('registration.category.disability_label')"
-                        for="jenis"
-                        error-key="jenis_disabilitas"
-                        :hidden="old('kategori', 'disabilitas') !== 'disabilitas'"
+                        :label="__('registration.category.vulnerable_label')"
+                        :hint="__('registration.category.vulnerable_hint')"
+                        for="keterangan-rentan"
+                        error-key="keterangan_rentan"
+                        :hidden="old('kategori', 'disabilitas') !== 'rentan_lain'"
                     >
-                        <select class="in" id="jenis" name="jenis_disabilitas">
-                            <option value="">{{ __('registration.category.disability_placeholder') }}</option>
-                            @foreach ($jenisDisabilitasOptions as $value => $label)
-                                <option value="{{ $value }}" @selected(old('jenis_disabilitas') === $value)>{{ $label }}</option>
-                            @endforeach
-                        </select>
+                        <input
+                            class="in"
+                            id="keterangan-rentan"
+                            type="text"
+                            name="keterangan_rentan"
+                            maxlength="255"
+                            value="{{ old('keterangan_rentan') }}"
+                            placeholder="{{ __('registration.category.vulnerable_placeholder') }}"
+                        >
                     </x-form.field>
                 </x-form.step>
 

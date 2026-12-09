@@ -24,25 +24,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Pilihan jenis disabilitas
-    |--------------------------------------------------------------------------
-    |
-    | Nilai ini disimpan pada kolom pendaftars.jenis_disabilitas. Hanya
-    | ditampilkan kepada petugas yang berwenang.
-    |
-    */
-
-    'jenis_disabilitas' => [
-        'fisik' => 'Disabilitas fisik',
-        'netra' => 'Disabilitas netra',
-        'rungu_wicara' => 'Disabilitas rungu / wicara',
-        'intelektual' => 'Disabilitas intelektual',
-        'mental' => 'Disabilitas mental',
-        'ganda' => 'Disabilitas ganda',
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
     | Jadwal slot antrian
     |--------------------------------------------------------------------------
     |

@@ -26,7 +26,7 @@ const openModal = (modal) => {
 };
 
 const closeModal = (modal) => {
-    if (!modal) {
+    if (!modal || modal.hasAttribute('data-modal-required')) {
         return;
     }
 
@@ -37,6 +37,14 @@ const closeModal = (modal) => {
 
     modal.removeAttribute('open');
 };
+
+document.addEventListener('cancel', (event) => {
+    const dialog = event.target instanceof HTMLDialogElement ? event.target : null;
+
+    if (dialog?.hasAttribute('data-modal-required')) {
+        event.preventDefault();
+    }
+}, true);
 
 const closestDialog = (element) => (
     element instanceof Element ? element.closest('dialog.modal') : null

@@ -38,8 +38,8 @@ return [
         'listen_steps' => 'Dengarkan 3 langkah pendaftaran',
         'steps' => [
             'intro' => [
-                'title' => 'Pengantar SIAP RENTAN',
-                'text' => 'Selamat datang di SIAP RENTAN Mal Pelayanan Publik Kabupaten Sumedang. Layanan ini menyediakan antrian prioritas tanpa perlu membuat akun, khusus untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan.',
+                'title' => 'Pengantar SAPANTREN',
+                'text' => 'Selamat datang di SAPANTREN, Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang. Layanan ini menyediakan antrian prioritas tanpa perlu membuat akun, khusus untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan.',
             ],
             'step_1' => [
                 'title' => 'Langkah 1: Daftar',
@@ -62,7 +62,7 @@ return [
         'steps' => [
             'category' => [
                 'title' => 'Bagian 1: Kategori Anda',
-                'text' => 'Bagian satu, kategori Anda. Pilih kategori yang sesuai, yaitu penyandang disabilitas atau kelompok rentan lainnya. Jika memilih penyandang disabilitas, silakan pilih juga jenis disabilitas pada daftar pilihan di bawahnya.',
+                'text' => 'Bagian satu, kategori Anda. Pilih kategori yang sesuai, yaitu penyandang disabilitas, lansia, ibu hamil, atau rentan lainnya. Jika memilih rentan lainnya, silakan isi keterangan kondisi rentan secara jelas pada kolom di bawahnya.',
             ],
             'identity' => [
                 'title' => 'Bagian 2: Data diri',
@@ -118,7 +118,7 @@ return [
         'steps' => [
             'intro' => [
                 'title' => 'Halaman masuk petugas',
-                'text' => 'Halaman ini khusus untuk petugas dan admin SIAP RENTAN. Jika Anda warga yang ingin mendaftar antrian prioritas, Anda tidak perlu masuk atau membuat akun. Silakan kembali ke Beranda lalu pilih Daftar online.',
+                'text' => 'Halaman ini khusus untuk petugas dan admin SAPANTREN. Jika Anda warga yang ingin mendaftar antrian prioritas, Anda tidak perlu masuk atau membuat akun. Silakan kembali ke Beranda lalu pilih Daftar online.',
             ],
         ],
     ],

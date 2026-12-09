@@ -20,6 +20,7 @@ return [
     'comment_placeholder' => 'What worked well, or what should we improve?',
     'submit' => 'Send rating',
     'note' => 'Your ticket and queue number are not affected by this survey.',
+    'note_required' => 'Please complete this rating before continuing to your queue ticket.',
     'invite' => 'Rate your registration',
     'view' => 'View rating',
     'sent' => 'Your rating has been sent',

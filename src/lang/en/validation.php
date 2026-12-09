@@ -181,8 +181,8 @@ return [
     */
 
     'custom' => [
-        'attribute-name' => [
-            'rule-name' => 'custom-message',
+        'keterangan_rentan' => [
+            'required_if' => 'The :attribute field is required when Other vulnerable resident is selected.',
         ],
     ],
 
@@ -209,7 +209,7 @@ return [
         'jenis_kelamin' => 'gender',
         'alamat' => 'address',
         'kategori' => 'category',
-        'jenis_disabilitas' => 'type of disability',
+        'keterangan_rentan' => 'vulnerable condition details',
         'layanan_id' => 'service type',
         'bantuan' => 'assistance',
         'bantuan.*' => 'assistance',

@@ -16,11 +16,10 @@
                 {{ __('landing.audience.disability_body') }}
 
                 <x-slot:footer>
-                    <ul class="audience-tags">
-                        @foreach (__('landing.audience.disability_items') as $item)
-                            <li>{{ $item }}</li>
-                        @endforeach
-                    </ul>
+                    <div class="audience-stat">
+                        <strong>{{ __('landing.audience.disability_figure') }}</strong>
+                        <span>{{ __('landing.audience.disability_unit') }}</span>
+                    </div>
                 </x-slot:footer>
             </x-landing.audience-card>
 
@@ -47,11 +46,10 @@
                 {{ __('landing.audience.pregnancy_body') }}
 
                 <x-slot:footer>
-                    <ul class="audience-tags audience-tags-two">
-                        @foreach (__('landing.audience.pregnancy_items') as $item)
-                            <li>{{ $item }}</li>
-                        @endforeach
-                    </ul>
+                    <div class="audience-stat">
+                        <strong>{{ __('landing.audience.pregnancy_figure') }}</strong>
+                        <span>{{ __('landing.audience.pregnancy_unit') }}</span>
+                    </div>
                 </x-slot:footer>
             </x-landing.audience-card>
 

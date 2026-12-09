@@ -2,7 +2,7 @@
 
 return [
 
-    'title' => 'Daftar layanan prioritas | SIAP RENTAN MPP SUMEDANG',
+    'title' => 'Daftar layanan prioritas | SAPANTREN MPP SUMEDANG',
     'description' => 'Formulir pendaftaran layanan prioritas. Isi data diri, pilih layanan dan bantuan yang Anda perlukan.',
     'kicker' => 'Pendaftaran',
     'heading' => 'Daftar layanan prioritas',
@@ -14,9 +14,10 @@ return [
 
     'category' => [
         'title' => 'Kategori Anda',
-        'description' => 'Pilih yang paling sesuai.',
-        'disability_label' => 'Jenis disabilitas',
-        'disability_placeholder' => 'Pilih jenis disabilitas',
+        'description' => 'Pilih yang paling sesuai. Bila memilih Rentan lainnya, jelaskan kondisi Anda dengan jelas.',
+        'vulnerable_label' => 'Keterangan kondisi rentan',
+        'vulnerable_hint' => 'jelaskan kondisi Anda',
+        'vulnerable_placeholder' => 'Contoh: sakit berat, pemulihan pasca operasi, atau korban bencana',
     ],
 
     'identity' => [

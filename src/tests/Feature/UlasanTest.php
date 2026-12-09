@@ -37,6 +37,9 @@ class UlasanTest extends TestCase
             ->assertSeeText('Bagaimana pengalaman mendaftar Anda?')
             ->assertSeeText('Sangat puas')
             ->assertSee('data-modal-open="ulasan-'.$antrian->kode.'"', false)
+            ->assertSee('data-modal-auto-open', false)
+            ->assertSee('data-modal-required', false)
+            ->assertDontSee('class="modal-close"', false)
             ->assertSee('action="'.route('queue.review.store', ['antrian' => $antrian]).'"', false)
             ->assertSee('name="rating"', false);
     }
@@ -63,7 +66,22 @@ class UlasanTest extends TestCase
             ->assertSeeText('Terima kasih atas penilaian Anda')
             ->assertSeeText('Prosesnya cepat dan mudah.')
             ->assertSeeText('Sangat puas')
+            ->assertSee('class="modal-close"', false)
+            ->assertDontSee('data-modal-required', false)
+            ->assertDontSee('data-modal-auto-open', false)
             ->assertDontSee('action="'.route('queue.review.store', ['antrian' => $antrian]).'"', false);
+    }
+
+    public function test_petugas_dapat_melihat_tiket_tanpa_terkunci_modal_survei(): void
+    {
+        $petugas = User::factory()->create();
+        $antrian = $this->antrian();
+
+        $this->actingAs($petugas)
+            ->get(route('queue.show', ['antrian' => $antrian]))
+            ->assertOk()
+            ->assertDontSee('data-modal-required', false)
+            ->assertSee('class="modal-close"', false);
     }
 
     public function test_rating_wajib_dan_dibatasi_satu_sampai_lima(): void

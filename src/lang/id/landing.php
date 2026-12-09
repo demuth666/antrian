@@ -2,8 +2,8 @@
 
 return [
 
-    'title' => 'SIAP RENTAN MPP SUMEDANG | Prioritas Pelayanan, Kesetaraan untuk Semua',
-    'description' => 'Sistem Informasi Antrean Prioritas Kelompok Rentan pada Mal Pelayanan Publik Kabupaten Sumedang. Daftar antrian prioritas untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan tanpa membuat akun.',
+    'title' => 'SAPANTREN MPP SUMEDANG | Prioritas Pelayanan, Kesetaraan untuk Semua',
+    'description' => 'Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang. Daftar antrian prioritas untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan tanpa membuat akun.',
 
     'nav' => [
         'services' => 'Layanan',
@@ -22,10 +22,10 @@ return [
 
     'hero' => [
         'kicker' => 'Antrian prioritas tanpa akun',
-        'title_before' => 'SIAP RENTAN',
+        'title_before' => 'SAPANTREN',
         'title_highlight' => 'MPP SUMEDANG',
         'title_after' => '',
-        'long_name' => 'Sistem Informasi Antrean Prioritas Kelompok Rentan pada Mal Pelayanan Publik Kabupaten Sumedang',
+        'long_name' => 'Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang',
         'tagline' => 'Prioritas Pelayanan, Kesetaraan untuk Semua',
         'lead' => 'Untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan. Daftar dari rumah, dapat nomor antrian, lalu datang saat giliran hampir tiba.',
         'help' => 'Perlu didampingi dari pintu masuk? Hubungi petugas, kami siap membantu.',
@@ -65,31 +65,23 @@ return [
         'kicker' => 'Untuk siapa',
         'heading' => 'Siapa yang dilayani di jalur prioritas',
         'disability_title' => 'Penyandang disabilitas',
-        'disability_body' => 'Mencakup enam ragam disabilitas tanpa wajib membawa bukti tertulis',
-        'disability_items' => [
-            'Fisik',
-            'Netra',
-            'Rungu / wicara',
-            'Intelektual',
-            'Mental',
-            'Ganda',
-        ],
+        'disability_body' => 'Dilayani langsung di jalur prioritas tanpa perlu memilih ragam disabilitas atau membawa bukti tertulis',
+        'disability_figure' => 'Prioritas',
+        'disability_unit' => 'Tanpa surat keterangan',
         'elderly_title' => 'Lansia',
         'elderly_body' => 'Warga berusia 60 tahun ke atas',
         'elderly_figure' => '60+',
         'elderly_unit' => 'Tahun ke atas',
-        'pregnancy_title' => 'Ibu hamil dan balita',
-        'pregnancy_body' => 'Ibu hamil atau yang datang membawa balita',
-        'pregnancy_items' => [
-            'Ibu hamil',
-            'Membawa balita',
-        ],
+        'pregnancy_title' => 'Ibu hamil',
+        'pregnancy_body' => 'Ibu hamil yang membutuhkan layanan prioritas',
+        'pregnancy_figure' => 'Prioritas',
+        'pregnancy_unit' => 'Ibu hamil',
         'vulnerable_title' => 'Penduduk rentan lainnya',
-        'vulnerable_body' => 'Warga dengan kondisi kesehatan atau darurat khusus',
+        'vulnerable_body' => 'Warga dengan kondisi rentan tertentu yang dijelaskan saat pendaftaran',
         'vulnerable_items' => [
-            'Sakit berat',
+            'Sakit berat / kronis',
+            'Pasca operasi',
             'Korban bencana',
-            'Kondisi khusus lain',
         ],
     ],
 

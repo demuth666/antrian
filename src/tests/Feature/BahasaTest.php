@@ -14,7 +14,7 @@ class BahasaTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('SIAP RENTAN MPP SUMEDANG')
+            ->assertSee('SAPANTREN MPP SUMEDANG')
             ->assertSee('Daftar online')
             ->assertSee(route('language.switch', ['locale' => 'en']), false);
     }
@@ -32,7 +32,7 @@ class BahasaTest extends TestCase
         $this->withSession(['locale' => 'en'])
             ->get(route('home'))
             ->assertOk()
-            ->assertSee('SIAP RENTAN MPP SUMEDANG')
+            ->assertSee('SAPANTREN MPP SUMEDANG')
             ->assertSee('Priority Service, Equality for All')
             ->assertSee('Register online')
             ->assertSee('Check my queue');

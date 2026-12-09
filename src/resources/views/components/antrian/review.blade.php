@@ -10,7 +10,8 @@
     $judulId = $modalId.'-judul';
     $teksId = $modalId.'-teks';
     $komentarId = $modalId.'-komentar';
-    $bukaOtomatis = $open || (! $ulasan && ($errors->has('rating') || $errors->has('komentar')));
+    $wajibIsi = ! $ulasan && ! auth()->check();
+    $bukaOtomatis = $open || $wajibIsi || (! $ulasan && ($errors->has('rating') || $errors->has('komentar')));
 @endphp
 
 <aside class="review-invite" aria-labelledby="{{ $modalId }}-ajakan">
@@ -54,12 +55,15 @@
     aria-describedby="{{ $teksId }}"
     tabindex="-1"
     data-modal-focus-dialog
+    @if ($wajibIsi) data-modal-required @endif
     @if ($bukaOtomatis) data-modal-auto-open @endif
 >
     <div class="modal-card review-slip">
-        <button class="modal-close" type="button" data-modal-close aria-label="{{ __('common.close') }}">
-            <x-icon name="close" />
-        </button>
+        @if (! $wajibIsi)
+            <button class="modal-close" type="button" data-modal-close aria-label="{{ __('common.close') }}">
+                <x-icon name="close" />
+            </button>
+        @endif
 
         <header class="review-head">
             <div class="review-head-top">
@@ -142,7 +146,7 @@
 
                 <div class="review-actions">
                     <x-ui.button type="submit" variant="accent">{{ __('review.submit') }}</x-ui.button>
-                    <p>{{ __('review.note') }}</p>
+                    <p>{{ $wajibIsi ? __('review.note_required') : __('review.note') }}</p>
                 </div>
             </form>
         @endif

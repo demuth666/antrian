@@ -2,10 +2,10 @@
 
 return [
 
-    'brand' => 'SIAP RENTAN MPP SUMEDANG',
-    'brand_name' => 'SIAP RENTAN',
+    'brand' => 'SAPANTREN MPP SUMEDANG',
+    'brand_name' => 'SAPANTREN',
     'brand_place' => 'MPP SUMEDANG',
-    'panel_title' => 'Panel SIAP RENTAN',
+    'panel_title' => 'Panel SAPANTREN',
 
     'language' => 'Bahasa',
     'language_switch' => 'Ganti bahasa',
@@ -55,8 +55,8 @@ return [
     'whatsapp' => [
         'label' => 'Chat WhatsApp',
         'aria' => 'Chat langsung melalui WhatsApp dengan petugas (buka di tab baru)',
-        'default_message' => 'Halo petugas SIAP RENTAN MPP Sumedang, saya membutuhkan bantuan terkait antrian prioritas.',
-        'ticket_message' => 'Halo petugas SIAP RENTAN MPP Sumedang, saya membutuhkan bantuan untuk tiket antrian :number (:service).',
+        'default_message' => 'Halo petugas SAPANTREN MPP Sumedang, saya membutuhkan bantuan terkait antrian prioritas.',
+        'ticket_message' => 'Halo petugas SAPANTREN MPP Sumedang, saya membutuhkan bantuan untuk tiket antrian :number (:service).',
     ],
 
     'flash' => [

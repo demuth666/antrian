@@ -17,7 +17,6 @@ class PendaftaranController extends Controller
     {
         return view('pendaftaran.create', [
             'kategoriOptions' => $this->opsiDariEnum(KategoriAntrian::cases()),
-            'jenisDisabilitasOptions' => $this->opsiJenisDisabilitas(),
             'jenisKelaminOptions' => $this->opsiDariEnum(JenisKelamin::cases()),
             'layananOptions' => Layanan::query()
                 ->where('aktif', true)
@@ -55,20 +54,6 @@ class PendaftaranController extends Controller
 
         foreach ($cases as $case) {
             $opsi[$case->value] = $case->label();
-        }
-
-        return $opsi;
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function opsiJenisDisabilitas(): array
-    {
-        $opsi = [];
-
-        foreach (array_keys(config('layanan.jenis_disabilitas')) as $kode) {
-            $opsi[$kode] = __('enums.disability_types.'.$kode);
         }
 
         return $opsi;

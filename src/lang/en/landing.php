@@ -2,8 +2,8 @@
 
 return [
 
-    'title' => 'SIAP RENTAN MPP SUMEDANG | Priority Service, Equality for All',
-    'description' => 'Priority Queue Information System for Vulnerable Groups at the Sumedang Regency Public Service Mall. Priority queue registration for people with disabilities, older adults, pregnant women, and vulnerable residents without creating an account.',
+    'title' => 'SAPANTREN MPP SUMEDANG | Priority Service, Equality for All',
+    'description' => 'Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall. Priority queue registration for people with disabilities, older adults, pregnant women, and vulnerable residents without creating an account.',
 
     'nav' => [
         'services' => 'Services',
@@ -22,10 +22,10 @@ return [
 
     'hero' => [
         'kicker' => 'Priority queue, no account needed',
-        'title_before' => 'SIAP RENTAN',
+        'title_before' => 'SAPANTREN',
         'title_highlight' => 'MPP SUMEDANG',
         'title_after' => '',
-        'long_name' => 'Priority Queue Information System for Vulnerable Groups at the Sumedang Regency Public Service Mall',
+        'long_name' => 'Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall',
         'tagline' => 'Priority Service, Equality for All',
         'lead' => 'For people with disabilities, older adults, pregnant women, and vulnerable residents. Register from home, get a queue number, and come when your turn is close.',
         'help' => 'Need assistance from the entrance? Ask an officer, we are ready to help.',
@@ -65,31 +65,23 @@ return [
         'kicker' => 'Who it is for',
         'heading' => 'Who is served on the priority lane',
         'disability_title' => 'People with disabilities',
-        'disability_body' => 'Covers six disability categories with no written proof required',
-        'disability_items' => [
-            'Physical',
-            'Visual',
-            'Hearing / speech',
-            'Intellectual',
-            'Mental health',
-            'Multiple',
-        ],
+        'disability_body' => 'Served directly on the priority lane without selecting a disability subcategory or bringing written proof',
+        'disability_figure' => 'Priority',
+        'disability_unit' => 'No written proof required',
         'elderly_title' => 'Older adults',
         'elderly_body' => 'Residents aged 60 and above',
         'elderly_figure' => '60+',
         'elderly_unit' => 'Years and above',
-        'pregnancy_title' => 'Pregnant women and toddlers',
-        'pregnancy_body' => 'Pregnant women or anyone bringing a toddler',
-        'pregnancy_items' => [
-            'Pregnant women',
-            'Bringing a toddler',
-        ],
+        'pregnancy_title' => 'Pregnant women',
+        'pregnancy_body' => 'Pregnant women needing priority service',
+        'pregnancy_figure' => 'Priority',
+        'pregnancy_unit' => 'Pregnant women',
         'vulnerable_title' => 'Other vulnerable residents',
-        'vulnerable_body' => 'Residents facing severe health or emergency conditions',
+        'vulnerable_body' => 'Residents with specific vulnerable conditions stated clearly during registration',
         'vulnerable_items' => [
-            'Seriously ill',
+            'Seriously / chronically ill',
+            'Post-surgery recovery',
             'Disaster survivors',
-            'Other special needs',
         ],
     ],
 
