@@ -39,7 +39,7 @@ return [
         'steps' => [
             'intro' => [
                 'title' => 'Pengantar SAPANTREN',
-                'text' => 'Selamat datang di SAPANTREN, Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang. Layanan ini menyediakan antrian prioritas tanpa perlu membuat akun, khusus untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan.',
+                'text' => 'Selamat datang di SAPANTREN, Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang. Layanan ini menyediakan antrian prioritas tanpa perlu membuat akun, khusus untuk penyandang disabilitas, lansia, dan ibu hamil.',
             ],
             'step_1' => [
                 'title' => 'Langkah 1: Daftar',
@@ -62,7 +62,7 @@ return [
         'steps' => [
             'category' => [
                 'title' => 'Bagian 1: Kategori Anda',
-                'text' => 'Bagian satu, kategori Anda. Pilih kategori yang sesuai, yaitu penyandang disabilitas, lansia, ibu hamil, atau rentan lainnya. Jika memilih rentan lainnya, silakan isi keterangan kondisi rentan secara jelas pada kolom di bawahnya.',
+                'text' => 'Bagian satu, kategori Anda. Pilih kategori yang sesuai, yaitu penyandang disabilitas, lansia, atau ibu hamil.',
             ],
             'identity' => [
                 'title' => 'Bagian 2: Data diri',

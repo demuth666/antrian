@@ -16,7 +16,7 @@ class PendaftaranController extends Controller
     public function create(): View
     {
         return view('pendaftaran.create', [
-            'kategoriOptions' => $this->opsiDariEnum(KategoriAntrian::cases()),
+            'kategoriOptions' => $this->opsiDariEnum(KategoriAntrian::untukPendaftaran()),
             'jenisKelaminOptions' => $this->opsiDariEnum(JenisKelamin::cases()),
             'layananOptions' => Layanan::query()
                 ->where('aktif', true)

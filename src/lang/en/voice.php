@@ -39,7 +39,7 @@ return [
         'steps' => [
             'intro' => [
                 'title' => 'About SAPANTREN',
-                'text' => 'Welcome to SAPANTREN, the Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall. This service provides priority queues without needing an account, designed for persons with disabilities, older adults, pregnant women, and vulnerable citizens.',
+                'text' => 'Welcome to SAPANTREN, the Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall. This service provides priority queues without needing an account, designed for persons with disabilities, older adults, and pregnant women.',
             ],
             'step_1' => [
                 'title' => 'Step 1: Register',
@@ -62,7 +62,7 @@ return [
         'steps' => [
             'category' => [
                 'title' => 'Part 1: Your category',
-                'text' => 'Part one, your category. Choose the category that best fits you, such as person with a disability, older adult, pregnant woman, or other vulnerable resident. If you choose other vulnerable resident, please describe your condition clearly in the field below.',
+                'text' => 'Part one, your category. Choose the category that best fits you, such as person with a disability, older adult, or pregnant woman.',
             ],
             'identity' => [
                 'title' => 'Part 2: Personal details',

@@ -25,7 +25,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'nomor',
     'kode',
     'kategori',
-    'keterangan_rentan',
     'status',
     'nama_pendamping',
     'dipanggil_at',

@@ -14,10 +14,7 @@ return [
 
     'category' => [
         'title' => 'Your category',
-        'description' => 'Choose the one that fits best. If selecting Other vulnerable resident, state your condition clearly.',
-        'vulnerable_label' => 'Vulnerable condition details',
-        'vulnerable_hint' => 'describe your condition clearly',
-        'vulnerable_placeholder' => 'Example: serious illness, post-surgery recovery, or disaster survivor',
+        'description' => 'Choose the one that fits best.',
     ],
 
     'identity' => [

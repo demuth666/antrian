@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Enums\KategoriAntrian;
 use App\Enums\StatusAntrian;
 use App\Models\Antrian;
 use App\Models\Layanan;
@@ -107,9 +106,6 @@ class AntrianService
                 'nomor' => $nomor,
                 'kode' => (string) Str::ulid(),
                 'kategori' => $data['kategori'],
-                'keterangan_rentan' => $data['kategori'] === KategoriAntrian::RentanLain->value
-                    ? ($data['keterangan_rentan'] ?? null)
-                    : null,
                 'status' => StatusAntrian::Menunggu,
                 'nama_pendamping' => $data['nama_pendamping'] ?? null,
             ]);

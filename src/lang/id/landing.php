@@ -3,7 +3,7 @@
 return [
 
     'title' => 'SAPANTREN MPP SUMEDANG | Prioritas Pelayanan, Kesetaraan untuk Semua',
-    'description' => 'Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang. Daftar antrian prioritas untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan tanpa membuat akun.',
+    'description' => 'Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang. Daftar antrian prioritas untuk penyandang disabilitas, lansia, dan ibu hamil tanpa membuat akun.',
 
     'nav' => [
         'services' => 'Layanan',
@@ -27,7 +27,7 @@ return [
         'title_after' => '',
         'long_name' => 'Sistem Antrean Prioritas Pelayanan bagi Kelompok Rentan di MPP Kabupaten Sumedang',
         'tagline' => 'Prioritas Pelayanan, Kesetaraan untuk Semua',
-        'lead' => 'Untuk penyandang disabilitas, lansia, ibu hamil, dan warga rentan. Daftar dari rumah, dapat nomor antrian, lalu datang saat giliran hampir tiba.',
+        'lead' => 'Untuk penyandang disabilitas, lansia, dan ibu hamil. Daftar dari rumah, dapat nomor antrian, lalu datang saat giliran hampir tiba.',
         'help' => 'Perlu didampingi dari pintu masuk? Hubungi petugas, kami siap membantu.',
         'ticket' => [
             'aria' => 'Contoh tiket antrian prioritas',
@@ -76,13 +76,6 @@ return [
         'pregnancy_body' => 'Ibu hamil yang membutuhkan layanan prioritas',
         'pregnancy_figure' => 'Prioritas',
         'pregnancy_unit' => 'Ibu hamil',
-        'vulnerable_title' => 'Penduduk rentan lainnya',
-        'vulnerable_body' => 'Warga dengan kondisi rentan tertentu yang dijelaskan saat pendaftaran',
-        'vulnerable_items' => [
-            'Sakit berat / kronis',
-            'Pasca operasi',
-            'Korban bencana',
-        ],
     ],
 
     'steps' => [

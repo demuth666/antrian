@@ -107,9 +107,7 @@
                                             <p>
                                                 {{ $antrian->layanan->nama }}
                                                 <span aria-hidden="true">·</span>
-                                                @if ($antrian->keterangan_rentan)
-                                                    {{ $antrian->kategori->label() }} · {{ $antrian->keterangan_rentan }}
-                                                @elseif ($antrian->pendaftar->jenis_disabilitas)
+                                                @if ($antrian->pendaftar->jenis_disabilitas)
                                                     {{ __('enums.disability_types.'.$antrian->pendaftar->jenis_disabilitas) }}
                                                 @else
                                                     {{ $antrian->kategori->label() }}
@@ -207,9 +205,7 @@
                                                 <span class="desk-meta">
                                                     {{ $antrian->layanan->nama }}
                                                     <span aria-hidden="true">·</span>
-                                                    @if ($antrian->keterangan_rentan)
-                                                        {{ $antrian->kategori->label() }} · {{ $antrian->keterangan_rentan }}
-                                                    @elseif ($antrian->pendaftar->jenis_disabilitas)
+                                                    @if ($antrian->pendaftar->jenis_disabilitas)
                                                         {{ __('enums.disability_types.'.$antrian->pendaftar->jenis_disabilitas) }}
                                                     @else
                                                         {{ $antrian->kategori->label() }}

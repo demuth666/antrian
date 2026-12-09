@@ -55,7 +55,7 @@
                     :voice-title="__('voice.register.steps.category.title')"
                     :voice-text="__('voice.register.steps.category.text')"
                 >
-                    <div class="opts opts--two" role="radiogroup" aria-labelledby="l-kat">
+                    <div class="opts opts--three" role="radiogroup" aria-labelledby="l-kat">
                         @foreach ($kategoriOptions as $value => $label)
                             <x-form.option
                                 name="kategori"
@@ -64,26 +64,6 @@
                             >{{ $label }}</x-form.option>
                         @endforeach
                     </div>
-
-                    <x-form.field
-                        id="rentan-row"
-                        class="field-gap"
-                        :label="__('registration.category.vulnerable_label')"
-                        :hint="__('registration.category.vulnerable_hint')"
-                        for="keterangan-rentan"
-                        error-key="keterangan_rentan"
-                        :hidden="old('kategori', 'disabilitas') !== 'rentan_lain'"
-                    >
-                        <input
-                            class="in"
-                            id="keterangan-rentan"
-                            type="text"
-                            name="keterangan_rentan"
-                            maxlength="255"
-                            value="{{ old('keterangan_rentan') }}"
-                            placeholder="{{ __('registration.category.vulnerable_placeholder') }}"
-                        >
-                    </x-form.field>
                 </x-form.step>
 
                 <x-form.step

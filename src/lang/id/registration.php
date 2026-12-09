@@ -14,10 +14,7 @@ return [
 
     'category' => [
         'title' => 'Kategori Anda',
-        'description' => 'Pilih yang paling sesuai. Bila memilih Rentan lainnya, jelaskan kondisi Anda dengan jelas.',
-        'vulnerable_label' => 'Keterangan kondisi rentan',
-        'vulnerable_hint' => 'jelaskan kondisi Anda',
-        'vulnerable_placeholder' => 'Contoh: sakit berat, pemulihan pasca operasi, atau korban bencana',
+        'description' => 'Pilih yang paling sesuai.',
     ],
 
     'identity' => [

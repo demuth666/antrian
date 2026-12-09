@@ -16,13 +16,11 @@ class StorePendaftaranRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $kategori = $this->input('kategori');
         $nik = $this->input('nik');
         $hp = $this->input('hp');
         $nama = $this->input('nama');
         $alamat = $this->input('alamat');
         $namaPendamping = $this->input('nama_pendamping');
-        $keteranganRentan = $this->input('keterangan_rentan');
 
         $this->merge([
             'nik' => is_string($nik) ? preg_replace('/[^0-9A-Za-z]+/', '', $nik) : $nik,
@@ -31,11 +29,6 @@ class StorePendaftaranRequest extends FormRequest
             'alamat' => is_string($alamat) ? trim($alamat) : $alamat,
             'nama_pendamping' => is_string($namaPendamping) && trim($namaPendamping) !== ''
                 ? trim($namaPendamping)
-                : null,
-            'keterangan_rentan' => $kategori === KategoriAntrian::RentanLain->value
-                && is_string($keteranganRentan)
-                && trim($keteranganRentan) !== ''
-                ? trim($keteranganRentan)
                 : null,
         ]);
     }
@@ -46,12 +39,9 @@ class StorePendaftaranRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'kategori' => ['required', Rule::enum(KategoriAntrian::class)],
-            'keterangan_rentan' => [
-                'nullable',
-                'required_if:kategori,rentan_lain',
-                'string',
-                'max:255',
+            'kategori' => [
+                'required',
+                Rule::in(array_column(KategoriAntrian::untukPendaftaran(), 'value')),
             ],
             'nama' => ['required', 'string', 'max:255'],
             'nik' => ['required', 'digits:16'],

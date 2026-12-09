@@ -101,11 +101,7 @@ return [
     'url' => ':attribute harus berupa URL yang valid.',
     'uuid' => ':attribute harus berupa UUID yang valid.',
 
-    'custom' => [
-        'keterangan_rentan' => [
-            'required_if' => 'Kolom :attribute wajib diisi bila memilih kategori Rentan lainnya.',
-        ],
-    ],
+    'custom' => [],
 
     'attributes' => [
         'nama' => 'nama',
@@ -119,7 +115,6 @@ return [
         'jenis_kelamin' => 'jenis kelamin',
         'alamat' => 'alamat',
         'kategori' => 'kategori',
-        'keterangan_rentan' => 'keterangan kondisi rentan',
         'layanan_id' => 'jenis layanan',
         'bantuan' => 'bantuan',
         'bantuan.*' => 'bantuan',

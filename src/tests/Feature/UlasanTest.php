@@ -39,6 +39,7 @@ class UlasanTest extends TestCase
             ->assertSee('data-modal-open="ulasan-'.$antrian->kode.'"', false)
             ->assertSee('data-modal-auto-open', false)
             ->assertSee('data-modal-required', false)
+            ->assertSee('closedby="none"', false)
             ->assertDontSee('class="modal-close"', false)
             ->assertSee('action="'.route('queue.review.store', ['antrian' => $antrian]).'"', false)
             ->assertSee('name="rating"', false);

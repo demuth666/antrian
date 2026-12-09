@@ -399,8 +399,8 @@ body:has(.modal[open]){overflow:hidden}
 /* audience */
 .landing .audience-head{max-width:38em;margin-bottom:40px}
 .landing .audience-head h2{margin-top:12px}
-.landing .audience-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.landing .audience-card{grid-column:span 5;display:flex;flex-direction:column;gap:20px;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.landing .audience-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.landing .audience-card{grid-column:span 1;display:flex;flex-direction:column;gap:20px;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
 .landing .audience-card.is-wide{grid-column:span 7}
 .landing .audience-card.is-lead{background:var(--mint)}
 .landing .audience-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -491,7 +491,7 @@ body:has(.modal[open]){overflow:hidden}
   .landing .service .wrap,.landing .faq .wrap{grid-template-columns:1fr;gap:32px}
   .landing .service-copy h2{max-width:none}
   .landing .audience-head h2,.landing .faq-head h2{max-width:none}
-  .landing .audience-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .landing .audience-bento{grid-template-columns:1fr}
   .landing .audience-card,.landing .audience-card.is-wide{grid-column:span 1}
   .landing .audience-tags{grid-template-columns:repeat(2,minmax(0,1fr))}
   .landing .audience-tags-three{grid-template-columns:1fr}

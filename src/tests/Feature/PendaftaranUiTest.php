@@ -39,10 +39,12 @@ class PendaftaranUiTest extends TestCase
             ->assertSeeText('Daftar layanan prioritas')
             ->assertSeeText('Formulir pendaftaran')
             ->assertSeeText('Penyandang disabilitas')
+            ->assertSeeText('Lansia')
             ->assertSeeText('Ibu hamil')
             ->assertDontSeeText('Ibu hamil atau balita')
+            ->assertDontSeeText('Rentan lainnya')
             ->assertDontSee('name="jenis_disabilitas"', false)
-            ->assertSee('name="keterangan_rentan"', false)
+            ->assertDontSee('name="keterangan_rentan"', false)
             ->assertSeeText($layanan->nama)
             ->assertSeeText($bantuan->nama);
     }

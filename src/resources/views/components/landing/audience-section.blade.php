@@ -11,7 +11,6 @@
                 icon="wheel"
                 :title="__('landing.audience.disability_title')"
                 lead
-                wide
             >
                 {{ __('landing.audience.disability_body') }}
 
@@ -50,23 +49,6 @@
                         <strong>{{ __('landing.audience.pregnancy_figure') }}</strong>
                         <span>{{ __('landing.audience.pregnancy_unit') }}</span>
                     </div>
-                </x-slot:footer>
-            </x-landing.audience-card>
-
-            <x-landing.audience-card
-                code="04"
-                icon="shield"
-                :title="__('landing.audience.vulnerable_title')"
-                wide
-            >
-                {{ __('landing.audience.vulnerable_body') }}
-
-                <x-slot:footer>
-                    <ul class="audience-tags audience-tags-three">
-                        @foreach (__('landing.audience.vulnerable_items') as $item)
-                            <li>{{ $item }}</li>
-                        @endforeach
-                    </ul>
                 </x-slot:footer>
             </x-landing.audience-card>
         </div>

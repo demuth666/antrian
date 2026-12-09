@@ -1,22 +1,7 @@
 const form = document.querySelector('#form-pendaftaran');
 
 if (form) {
-    const rentanRow = document.querySelector('#rentan-row');
-    const rentanInput = document.querySelector('#keterangan-rentan');
     const error = document.querySelector('#err');
-
-    const syncKeteranganRentan = () => {
-        const kategori = form.querySelector('input[name="kategori"]:checked')?.value;
-        const isRentanLain = kategori === 'rentan_lain';
-
-        rentanRow?.classList.toggle('hidden', !isRentanLain);
-
-        if (rentanInput) {
-            rentanInput.required = isRentanLain;
-        }
-    };
-
-    form.addEventListener('change', syncKeteranganRentan);
 
     form.addEventListener('submit', (event) => {
         if (!form.checkValidity()) {
@@ -42,6 +27,4 @@ if (form) {
             tombol.textContent = form.dataset.msgProcessing || '';
         }
     });
-
-    syncKeteranganRentan();
 }

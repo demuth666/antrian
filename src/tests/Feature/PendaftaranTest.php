@@ -113,7 +113,7 @@ class PendaftaranTest extends TestCase
         $this->assertSame('6281298765432', $antrian->pendaftar->fresh()->no_hp);
     }
 
-    public function test_validasi_nik_dan_keterangan_rentan(): void
+    public function test_validasi_nik_dan_kategori_pendaftaran(): void
     {
         $this->post(route('register.store'), $this->data(['nik' => '123']))
             ->assertSessionHasErrors('nik');
@@ -134,28 +134,14 @@ class PendaftaranTest extends TestCase
         $this->post(route('register.store'), $this->data([
             'nik' => $this->nikKe(3),
             'kategori' => 'rentan_lain',
-            'keterangan_rentan' => null,
-        ]))->assertSessionHasErrors('keterangan_rentan');
+        ]))->assertSessionHasErrors('kategori');
 
         $this->post(route('register.store'), $this->data([
             'nik' => $this->nikKe(4),
-            'kategori' => 'rentan_lain',
-            'keterangan_rentan' => '  Pemulihan pasca operasi  ',
+            'kategori' => 'ibu_hamil',
         ]))->assertSessionDoesntHaveErrors();
 
-        $this->assertSame(
-            'Pemulihan pasca operasi',
-            Antrian::query()->latest('id')->firstOrFail()->keterangan_rentan,
-        );
-
-        $this->post(route('register.store'), $this->data([
-            'nik' => $this->nikKe(6),
-            'kategori' => 'lansia',
-            'keterangan_rentan' => 'Pasca operasi',
-        ]))->assertSessionDoesntHaveErrors();
-
-        $this->assertNull(Antrian::query()->latest('id')->firstOrFail()->keterangan_rentan);
-        $this->assertSame(3, Antrian::query()->count());
+        $this->assertSame(2, Antrian::query()->count());
     }
 
     public function test_layanan_tidak_aktif_ditolak(): void

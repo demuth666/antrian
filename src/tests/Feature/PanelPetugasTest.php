@@ -105,10 +105,7 @@ class PanelPetugasTest extends TestCase
 
     public function test_petugas_hanya_melihat_antrian_layanan_loketnya(): void
     {
-        $antrianA = $this->daftar('Budi Santoso', $this->layananA, 1, [
-            'kategori' => 'rentan_lain',
-            'keterangan_rentan' => 'Pemulihan pasca operasi',
-        ]);
+        $antrianA = $this->daftar('Budi Santoso', $this->layananA, 1);
         $this->daftar('Siti Aminah', $this->layananB, 2);
 
         $response = $this->actingAs($this->petugasA)->get(route('officer.dashboard'));
@@ -118,8 +115,7 @@ class PanelPetugasTest extends TestCase
             ->assertSee('A-001')
             ->assertSee('Budi Santoso')
             ->assertSee('Kursi roda')
-            ->assertSee('Rentan lainnya')
-            ->assertSee('Pemulihan pasca operasi')
+            ->assertSee('Lansia')
             ->assertDontSee('B-001')
             ->assertDontSee('Siti Aminah')
             ->assertDontSee($antrianA->pendaftar->nik)

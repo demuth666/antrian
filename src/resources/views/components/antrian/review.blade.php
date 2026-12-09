@@ -55,7 +55,7 @@
     aria-describedby="{{ $teksId }}"
     tabindex="-1"
     data-modal-focus-dialog
-    @if ($wajibIsi) data-modal-required @endif
+    @if ($wajibIsi) data-modal-required closedby="none" @endif
     @if ($bukaOtomatis) data-modal-auto-open @endif
 >
     <div class="modal-card review-slip">
@@ -152,3 +152,39 @@
         @endif
     </div>
 </dialog>
+
+@if ($wajibIsi)
+    <script>
+        (function () {
+            var dialog = document.getElementById(@json($modalId));
+            if (!dialog) {
+                return;
+            }
+
+            var keepOpen = function () {
+                if (dialog.open) {
+                    return;
+                }
+                if (typeof dialog.showModal === 'function') {
+                    dialog.showModal();
+                } else {
+                    dialog.setAttribute('open', '');
+                }
+            };
+
+            dialog.addEventListener('click', function (event) {
+                if (event.target === dialog || (event.target instanceof Element && event.target.closest('[data-modal-close]'))) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            }, true);
+
+            dialog.addEventListener('cancel', function (event) {
+                event.preventDefault();
+            });
+
+            dialog.addEventListener('close', keepOpen);
+            keepOpen();
+        })();
+    </script>
+@endif

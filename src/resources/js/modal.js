@@ -46,6 +46,14 @@ document.addEventListener('cancel', (event) => {
     }
 }, true);
 
+document.addEventListener('close', (event) => {
+    const dialog = event.target instanceof HTMLDialogElement ? event.target : null;
+
+    if (dialog?.hasAttribute('data-modal-required')) {
+        openModal(dialog);
+    }
+}, true);
+
 const closestDialog = (element) => (
     element instanceof Element ? element.closest('dialog.modal') : null
 );

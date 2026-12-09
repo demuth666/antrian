@@ -3,7 +3,7 @@
 return [
 
     'title' => 'SAPANTREN MPP SUMEDANG | Priority Service, Equality for All',
-    'description' => 'Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall. Priority queue registration for people with disabilities, older adults, pregnant women, and vulnerable residents without creating an account.',
+    'description' => 'Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall. Priority queue registration for people with disabilities, older adults, and pregnant women without creating an account.',
 
     'nav' => [
         'services' => 'Services',
@@ -27,7 +27,7 @@ return [
         'title_after' => '',
         'long_name' => 'Priority Service Queue System for Vulnerable Groups at the Sumedang Regency Public Service Mall',
         'tagline' => 'Priority Service, Equality for All',
-        'lead' => 'For people with disabilities, older adults, pregnant women, and vulnerable residents. Register from home, get a queue number, and come when your turn is close.',
+        'lead' => 'For people with disabilities, older adults, and pregnant women. Register from home, get a queue number, and come when your turn is close.',
         'help' => 'Need assistance from the entrance? Ask an officer, we are ready to help.',
         'ticket' => [
             'aria' => 'Example priority queue ticket',
@@ -76,13 +76,6 @@ return [
         'pregnancy_body' => 'Pregnant women needing priority service',
         'pregnancy_figure' => 'Priority',
         'pregnancy_unit' => 'Pregnant women',
-        'vulnerable_title' => 'Other vulnerable residents',
-        'vulnerable_body' => 'Residents with specific vulnerable conditions stated clearly during registration',
-        'vulnerable_items' => [
-            'Seriously / chronically ill',
-            'Post-surgery recovery',
-            'Disaster survivors',
-        ],
     ],
 
     'steps' => [
