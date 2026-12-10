@@ -50,12 +50,12 @@ return [
 
     'check' => [
         'title' => 'Cek antrian',
-        'description' => 'Temukan tiket antrian Anda dengan NIK dan nomor HP yang dipakai saat mendaftar.',
+        'description' => 'Temukan tiket antrian Anda dengan NIK yang dipakai saat mendaftar.',
         'kicker' => 'Cek antrian',
         'heading_before' => 'Temukan ',
         'heading_highlight' => 'tiket',
         'heading_after' => ' Anda.',
-        'lead' => 'Masukkan NIK dan nomor HP yang dipakai saat mendaftar. Kami akan membuka tiket yang masih aktif hari ini.',
+        'lead' => 'Masukkan NIK yang dipakai saat mendaftar. Kami akan membuka tiket yang masih aktif hari ini.',
         'meta' => 'Tanpa akun · Hanya tiket aktif hari ini',
         'form_label' => 'Formulir penelusuran',
         'stamp' => 'Cek tiket',
@@ -65,15 +65,13 @@ return [
         'preview_note' => 'Nomor muncul di sini setelah data cocok.',
         'preview_status' => 'Hanya tiket aktif hari ini',
         'nik_hint' => '16 digit',
-        'phone' => 'Nomor HP',
-        'phone_hint' => 'saat mendaftar',
         'submit' => 'Cek antrian saya',
         'help' => 'Tetap tidak menemukan tiket? Hubungi petugas :instansi di :telepon. Belum mendaftar?',
         'help_fallback' => 'Tetap tidak menemukan tiket? Hubungi petugas di loket prioritas. Belum mendaftar?',
         'help_link' => 'Ambil nomor antrian',
         'new_registration' => 'Daftar baru',
         'found' => 'Tiket Anda ditemukan. Simpan halaman ini agar tiket tidak hilang.',
-        'not_found' => 'Data tidak ditemukan. Periksa kembali NIK dan nomor HP Anda, lalu coba lagi.',
+        'not_found' => 'Data tidak ditemukan. Periksa kembali NIK Anda, lalu coba lagi.',
     ],
 
     'rate_limit' => [

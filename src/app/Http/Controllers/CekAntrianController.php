@@ -9,7 +9,7 @@ use Illuminate\View\View;
 
 class CekAntrianController extends Controller
 {
-    public const PESAN_TIDAK_DITEMUKAN = 'Data tidak ditemukan. Periksa kembali NIK dan nomor HP Anda, lalu coba lagi.';
+    public const PESAN_TIDAK_DITEMUKAN = 'Data tidak ditemukan. Periksa kembali NIK Anda, lalu coba lagi.';
 
     public function create(): View
     {
@@ -20,7 +20,6 @@ class CekAntrianController extends Controller
     {
         $antrian = $service->cariAntrianAktif(
             (string) $request->validated('nik'),
-            (string) $request->validated('hp'),
         );
 
         if (! $antrian) {

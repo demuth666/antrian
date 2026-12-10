@@ -41,7 +41,7 @@ class PanduanSuaraTest extends TestCase
             ->assertSee('data-voice-bar', false)
             ->assertSee('data-voice-step="check-intro"', false)
             ->assertSee('data-voice-step="check-nik"', false)
-            ->assertSee('data-voice-step="check-phone"', false)
+            ->assertDontSee('data-voice-step="check-phone"', false)
             ->assertSeeText(__('voice.check_queue.listen_guide'));
 
         $this->get(route('login'))

@@ -80,26 +80,6 @@
                                 required
                             >
                         </x-form.field>
-
-                        <x-form.field
-                            :label="__('queue.check.phone')"
-                            :hint="__('queue.check.phone_hint')"
-                            for="hp"
-                            data-voice-step="check-phone"
-                            :data-voice-title="__('voice.check_queue.steps.phone.title')"
-                            :data-voice-text="__('voice.check_queue.steps.phone.text')"
-                        >
-                            <input
-                                class="in"
-                                id="hp"
-                                type="tel"
-                                name="hp"
-                                inputmode="tel"
-                                autocomplete="tel"
-                                value="{{ old('hp') }}"
-                                required
-                            >
-                        </x-form.field>
                     </div>
 
                     <div class="check-submit">

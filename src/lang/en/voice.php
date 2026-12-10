@@ -87,12 +87,8 @@ return [
                 'text' => 'Use this page to reopen your active queue ticket for today without needing an account.',
             ],
             'nik' => [
-                'title' => 'Step 1: Enter your NIK',
-                'text' => 'Step one, enter the sixteen-digit national ID number you used during registration.',
-            ],
-            'phone' => [
-                'title' => 'Step 2: Enter your phone number',
-                'text' => 'Step two, enter the phone number you registered with, then press Check my queue to open your ticket and view live status.',
+                'title' => 'Enter your NIK',
+                'text' => 'Enter the sixteen-digit national ID number you used during registration, then press Check my queue to open your ticket and view live status.',
             ],
         ],
     ],

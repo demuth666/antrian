@@ -127,11 +127,10 @@ class AntrianService
         });
     }
 
-    public function cariAntrianAktif(string $nik, string $noHp): ?Antrian
+    public function cariAntrianAktif(string $nik): ?Antrian
     {
         $pendaftar = Pendaftar::query()
             ->where('nik_hash', Identitas::hashNik($nik))
-            ->where('hp_hash', Identitas::hashHp($noHp))
             ->first();
 
         if (! $pendaftar) {

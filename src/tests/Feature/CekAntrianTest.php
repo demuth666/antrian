@@ -37,17 +37,16 @@ class CekAntrianTest extends TestCase
             ->assertOk()
             ->assertSee('Temukan')
             ->assertSee('name="nik"', false)
-            ->assertSee('name="hp"', false)
+            ->assertDontSee('name="hp"', false)
             ->assertSee('Cek antrian saya');
     }
 
-    public function test_cek_antrian_berhasil_dengan_nik_dan_hp_yang_cocok(): void
+    public function test_cek_antrian_berhasil_dengan_nik_yang_cocok(): void
     {
         $antrian = $this->daftar('Siti Aminah', $this->nikKe(1), '081234567890');
 
         $this->post(route('check-queue.store'), [
             'nik' => '3273 0101 0170 0001',
-            'hp' => '0812-3456-7890',
         ])
             ->assertRedirect(route('queue.show', ['antrian' => $antrian]))
             ->assertSessionHas('status', 'Tiket Anda ditemukan. Simpan halaman ini agar tiket tidak hilang.');
@@ -55,33 +54,20 @@ class CekAntrianTest extends TestCase
         $this->assertSame($antrian->kode, session('antrian_kode'));
     }
 
-    public function test_cek_antrian_gagal_dengan_pesan_umum_tanpa_membedakan_nik_dan_hp(): void
+    public function test_cek_antrian_gagal_jika_nik_tidak_ditemukan(): void
     {
         $this->daftar('Siti Aminah', $this->nikKe(1), '081234567890');
-        $this->daftar('Budi Santoso', $this->nikKe(2), '081298765432');
 
-        $responsHpSalah = $this->post(route('check-queue.store'), [
-            'nik' => $this->nikKe(1),
-            'hp' => '081298765432',
-        ]);
-
-        $responsHpSalah
-            ->assertRedirect(route('check-queue'))
-            ->assertSessionHasErrors('cek_antrian');
-
-        $pesanHpSalah = session('errors')->first('cek_antrian');
-
-        $responsNikSalah = $this->post(route('check-queue.store'), [
+        $this->post(route('check-queue.store'), [
             'nik' => $this->nikKe(9),
-            'hp' => '081234567890',
-        ]);
-
-        $responsNikSalah
+        ])
             ->assertRedirect(route('check-queue'))
             ->assertSessionHasErrors('cek_antrian');
 
-        $this->assertSame($pesanHpSalah, session('errors')->first('cek_antrian'));
-        $this->assertSame(CekAntrianController::PESAN_TIDAK_DITEMUKAN, $pesanHpSalah);
+        $this->assertSame(
+            CekAntrianController::PESAN_TIDAK_DITEMUKAN,
+            session('errors')->first('cek_antrian'),
+        );
     }
 
     public function test_cek_antrian_tidak_menemukan_tiket_yang_sudah_selesai(): void
@@ -92,18 +78,16 @@ class CekAntrianTest extends TestCase
 
         $this->post(route('check-queue.store'), [
             'nik' => $this->nikKe(1),
-            'hp' => '081234567890',
         ])
             ->assertRedirect(route('check-queue'))
             ->assertSessionHasErrors('cek_antrian');
     }
 
-    public function test_validasi_nik_dan_nomor_hp(): void
+    public function test_validasi_nik(): void
     {
         $this->post(route('check-queue.store'), [
             'nik' => '123',
-            'hp' => '0812ABC45678',
-        ])->assertSessionHasErrors(['nik', 'hp']);
+        ])->assertSessionHasErrors(['nik']);
     }
 
     public function test_cek_antrian_dibatasi_lima_percobaan_per_menit_per_ip(): void
@@ -111,13 +95,11 @@ class CekAntrianTest extends TestCase
         for ($i = 1; $i <= BatasiCekAntrian::BATAS_PER_IP; $i++) {
             $this->post(route('check-queue.store'), [
                 'nik' => $this->nikKe(100 + $i),
-                'hp' => '081234567890',
             ])->assertRedirect(route('check-queue'));
         }
 
         $this->post(route('check-queue.store'), [
             'nik' => $this->nikKe(200),
-            'hp' => '081234567890',
         ])
             ->assertRedirect(route('check-queue'))
             ->assertSessionHasErrors('cek_antrian');
@@ -128,7 +110,6 @@ class CekAntrianTest extends TestCase
 
         $this->post(route('check-queue.store'), [
             'nik' => $this->nikKe(201),
-            'hp' => '081234567890',
         ])->assertRedirect(route('queue.show', ['antrian' => $antrian]));
     }
 
@@ -139,7 +120,6 @@ class CekAntrianTest extends TestCase
         for ($i = 0; $i < BatasiCekAntrian::BATAS_PER_NIK; $i++) {
             $this->call('POST', route('check-queue.store'), [
                 'nik' => $nik,
-                'hp' => '081234567890',
             ], [], [], [
                 'REMOTE_ADDR' => '10.0.0.'.($i + 1),
             ])->assertRedirect(route('check-queue'));
@@ -147,7 +127,6 @@ class CekAntrianTest extends TestCase
 
         $this->call('POST', route('check-queue.store'), [
             'nik' => $nik,
-            'hp' => '081234567890',
         ], [], [], [
             'REMOTE_ADDR' => '10.0.0.99',
         ])

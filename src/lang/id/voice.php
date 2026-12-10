@@ -87,12 +87,8 @@ return [
                 'text' => 'Halaman cek antrian digunakan untuk membuka kembali tiket antrian Anda yang masih aktif hari ini, tanpa perlu membuat akun.',
             ],
             'nik' => [
-                'title' => 'Langkah 1: Masukkan NIK',
-                'text' => 'Langkah pertama, masukkan enam belas angka NIK yang Anda gunakan saat mendaftar.',
-            ],
-            'phone' => [
-                'title' => 'Langkah 2: Masukkan nomor HP',
-                'text' => 'Langkah kedua, masukkan nomor HP yang Anda daftarkan, lalu tekan tombol Cek antrian saya untuk melihat nomor dan status tiket Anda.',
+                'title' => 'Masukkan NIK',
+                'text' => 'Masukkan enam belas angka NIK yang Anda gunakan saat mendaftar, lalu tekan tombol Cek antrian saya untuk melihat nomor dan status tiket Anda.',
             ],
         ],
     ],

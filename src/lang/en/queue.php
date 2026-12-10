@@ -50,12 +50,12 @@ return [
 
     'check' => [
         'title' => 'Check queue',
-        'description' => 'Find your queue ticket with the national ID number and phone number you used when registering.',
+        'description' => 'Find your queue ticket with the national ID number you used when registering.',
         'kicker' => 'Check queue',
         'heading_before' => 'Find your ',
         'heading_highlight' => 'ticket',
         'heading_after' => '.',
-        'lead' => 'Enter the national ID number and phone number you used when registering. We will reopen your ticket if it is still active today.',
+        'lead' => 'Enter the national ID number you used when registering. We will reopen your ticket if it is still active today.',
         'meta' => 'No account needed · Active tickets only',
         'form_label' => 'Ticket lookup',
         'stamp' => 'Ticket check',
@@ -65,15 +65,13 @@ return [
         'preview_note' => 'Your number appears here once the details match.',
         'preview_status' => 'Active tickets only',
         'nik_hint' => '16 digits',
-        'phone' => 'Phone number',
-        'phone_hint' => 'used to register',
         'submit' => 'Check my queue',
         'help' => 'Still cannot find your ticket? Contact the :instansi officer at :telepon. Not registered yet?',
         'help_fallback' => 'Still cannot find your ticket? Ask an officer at the priority counter. Not registered yet?',
         'help_link' => 'Get a queue number',
         'new_registration' => 'New registration',
         'found' => 'Your ticket was found. Keep this page so you do not lose your ticket.',
-        'not_found' => 'Data not found. Check your national ID number and phone number, then try again.',
+        'not_found' => 'Data not found. Check your national ID number, then try again.',
     ],
 
     'rate_limit' => [
